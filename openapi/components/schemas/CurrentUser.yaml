@@ -43,8 +43,8 @@ properties:
     type: string
   authToken:
     type: string
-    format: password
     description: The auth token for NEWLY REGISTERED ACCOUNTS ONLY (/auth/register)
+    format: password
   bannerColor:
     $ref: ./ColorOrEmpty.yaml
   bannerType:
