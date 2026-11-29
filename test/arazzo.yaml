@@ -1119,7 +1119,7 @@ workflows:
           - condition: $statusCode == 200
 
   - workflowId: device-code-login
-    summary: Create a device code anonymously, approve it with the session, then check it
+    summary: Create a device code anonymously, approve it with the session, check it, then log the device out
     parameters:
       - reference: $components.parameters.userAgent
     steps:
@@ -1175,6 +1175,32 @@ workflows:
         successCriteria:
           - condition: $statusCode == 200
           - condition: $response.body#/user != null
+        outputs:
+          authToken: $response.body#/user/authToken
+      - stepId: logout-device-session
+        operationId: $sourceDescriptions.default.logout
+        x-security:
+          - schemeName: authCookie
+            values:
+              apiKey: $steps.check-approved-device-code.outputs.authToken
+        successCriteria:
+          - condition: $statusCode == 200
+      - stepId: device-session-after-logout
+        operationId: $sourceDescriptions.default.getCurrentUser
+        x-security:
+          - schemeName: authCookie
+            values:
+              apiKey: $steps.check-approved-device-code.outputs.authToken
+        successCriteria:
+          - condition: $statusCode == 401
+      - stepId: session-after-device-logout
+        operationId: $sourceDescriptions.default.getCurrentUser
+        x-security:
+          - schemeName: authCookie
+            values:
+              apiKey: $workflows.session.outputs.sessionToken
+        successCriteria:
+          - condition: $statusCode == 200
 
   - workflowId: get-device-auth-info-unauthenticated
     summary: getDeviceAuthInfo refuses an anonymous caller
