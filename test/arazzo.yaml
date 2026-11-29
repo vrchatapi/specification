@@ -19657,7 +19657,9 @@ workflows:
         successCriteria:
           - condition: $statusCode == 200
           - condition: $response.body#/themeId == 'default'
-          - condition: $response.body#/themes/0/name == 'spec-renamed'
+          - context: $response.body
+            condition: $[?(@.themes[?(@.id == {$steps.create-theme.outputs.themeId} && @.name == 'spec-renamed')])]
+            type: jsonpath
         onFailure:
           - name: continue
             type: goto
