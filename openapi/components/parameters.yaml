@@ -440,11 +440,16 @@ hydrateProducts:
     type: boolean
 include:
   name: include
-  description: Tags to include (comma-separated). Any of the tags needs to be present.
-  required: false
+  description: Filter by tags. An entry needs at least one of them.
+  required: true
+  explode: true
   in: query
   schema:
-    $ref: ./schemas/Tag.yaml
+    type: array
+    items:
+      $ref: ./schemas/Tag.yaml
+    minItems: 1
+  style: form
 infoPushContentNextCursor:
   name: nextCursor
   description: The `nextCursor` of the previous page. Only a content source with `pagination` pages.
@@ -1005,11 +1010,16 @@ releaseStatus:
     $ref: ./schemas/ReleaseStatus.yaml
 require:
   name: require
-  description: Tags to include (comma-separated). All of the tags needs to be present.
-  required: false
+  description: Filter by tags. An entry needs all of them.
+  required: true
+  explode: true
   in: query
   schema:
-    $ref: ./schemas/Tag.yaml
+    type: array
+    items:
+      $ref: ./schemas/Tag.yaml
+    minItems: 1
+  style: form
 search:
   name: search
   description: Filters by world name.

@@ -13217,8 +13217,8 @@ workflows:
         operationId: $sourceDescriptions.default.getHealth
         successCriteria:
           - condition: $statusCode == 401
-  - workflowId: get-info-push
-    summary: Info push
+  - workflowId: get-info-push-missing-require
+    summary: getInfoPush refuses a request without require
     parameters:
       - reference: $components.parameters.userAgent
     x-security:
@@ -13228,8 +13228,34 @@ workflows:
     steps:
       - stepId: info-push
         operationId: $sourceDescriptions.default.getInfoPush
+        parameters:
+          - name: include
+            in: query
+            value:
+              - user-all
         successCriteria:
           - condition: $statusCode == 400
+          - condition: $response.body#/error/message == 'Parameter `require` must be an array․'
+
+  - workflowId: get-info-push-missing-include
+    summary: getInfoPush refuses a request without include
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: info-push
+        operationId: $sourceDescriptions.default.getInfoPush
+        parameters:
+          - name: require
+            in: query
+            value:
+              - content-shelf
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == 'Parameter `include` must be an array․'
 
   - workflowId: get-info-push-content-calendar-pages
     summary: Pages through the calendar content shelf
@@ -13375,10 +13401,12 @@ workflows:
         parameters:
           - name: include
             in: query
-            value: quick-menu-banner
+            value:
+              - quick-menu-banner
           - name: require
             in: query
-            value: quick-menu-banner
+            value:
+              - quick-menu-banner
         successCriteria:
           - condition: $statusCode == 200
 
@@ -13396,10 +13424,12 @@ workflows:
         parameters:
           - name: include
             in: query
-            value: user-all
+            value:
+              - user-all
           - name: require
             in: query
-            value: user-all
+            value:
+              - user-all
         successCriteria:
           - condition: $statusCode == 200
 
