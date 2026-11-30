@@ -8574,6 +8574,77 @@ workflows:
         successCriteria:
           - condition: $statusCode == 403
 
+  - workflowId: get-group-audit-logs-filtered
+    summary: Group audit logs filtered by event type, target and actor
+    inputs:
+      type: object
+      required:
+        - groupId
+      properties:
+        groupId:
+          type: string
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: audit-logs
+        operationId: $sourceDescriptions.default.getGroupAuditLogs
+        parameters:
+          - name: groupId
+            in: path
+            value: $inputs.groupId
+          - name: eventTypes
+            in: query
+            value:
+              - group.update
+              - group.role.update
+          - name: targetIds
+            in: query
+            value:
+              - $inputs.groupId
+          - name: actorIds
+            in: query
+            value:
+              - $workflows.session.outputs.userId
+        successCriteria:
+          - condition: $statusCode == 200
+          - context: $response.body
+            condition: $[0].results[?(@.eventType == 'group.update')]
+            type: jsonpath
+
+  - workflowId: get-group-audit-logs-invalid-actor-ids
+    summary: getGroupAuditLogs refuses an actorIds entry that is not an ID
+    inputs:
+      type: object
+      required:
+        - groupId
+      properties:
+        groupId:
+          type: string
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: audit-logs
+        operationId: $sourceDescriptions.default.getGroupAuditLogs
+        parameters:
+          - name: groupId
+            in: path
+            value: $inputs.groupId
+          - name: actorIds
+            in: query
+            value:
+              - x
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == "actorIds array entry errors˸ ［ actorIds entry must be an ID˸ 'x' ］"
+
   - workflowId: group-reads
     summary: Group reads against an existing membership
     inputs:

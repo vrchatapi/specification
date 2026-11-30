@@ -7,13 +7,17 @@ active:
     type: boolean
 actorIds:
   name: actorIds
-  description: The comma-separated actor ids to search for.
+  description: Filter by the users who performed the action.
   required: false
+  explode: true
   in: query
   schema:
-    type: string
-    examples:
-      - usr_00000000-0000-0000-0000-000000000000,usr_11111111-1111-1111-1111-111111111111
+    type: array
+    items:
+      type: string
+      examples:
+        - usr_00000000-0000-0000-0000-000000000000
+  style: form
 adminAssetBundleId:
   name: adminAssetBundleId
   description: Must be a valid admin asset bundle ID.
@@ -270,13 +274,15 @@ endDate:
     format: date-time
 eventTypes:
   name: eventTypes
-  description: The comma-separated event types to search for.
+  description: Filter by event type.
   required: false
+  explode: true
   in: query
   schema:
-    type: string
-    examples:
-      - group.member.remove,group.instance.kick
+    type: array
+    items:
+      $ref: ./schemas/GroupAuditLogType.yaml
+  style: form
 excludeUserId:
   name: excludeUserId
   description: Exclude by UserID.
@@ -1120,13 +1126,17 @@ targetAvatarId:
     $ref: ./schemas/AvatarID.yaml
 targetIds:
   name: targetIds
-  description: The comma-separated target ids to search for.
+  description: Filter by the IDs the actions were taken on.
   required: false
+  explode: true
   in: query
   schema:
-    type: string
-    examples:
-      - usr_00000000-0000-0000-0000-000000000000,usr_11111111-1111-1111-1111-111111111111
+    type: array
+    items:
+      type: string
+      examples:
+        - usr_00000000-0000-0000-0000-000000000000
+  style: form
 toUserId:
   name: toUserId
   description: Must be a valid user ID.
