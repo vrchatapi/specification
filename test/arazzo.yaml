@@ -13262,6 +13262,31 @@ workflows:
           - condition: $statusCode == 400
           - condition: $response.body#/error/message == 'Parameter `require` must be an array․'
 
+  - workflowId: get-info-push-empty-include
+    summary: getInfoPush with an empty include filters by require alone
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: info-push
+        operationId: $sourceDescriptions.default.getInfoPush
+        parameters:
+          - name: require
+            in: query
+            value:
+              - world-category
+          - name: include
+            in: query
+            value: ""
+        successCriteria:
+          - condition: $statusCode == 200
+          - context: $response.body
+            condition: $[0][0].id
+            type: jsonpath
+
   - workflowId: get-info-push-missing-include
     summary: getInfoPush refuses a request without include
     parameters:

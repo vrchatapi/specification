@@ -440,7 +440,7 @@ hydrateProducts:
     type: boolean
 include:
   name: include
-  description: Filter by tags. An entry needs at least one of them.
+  description: Filter by tags. An entry needs at least one of them. An empty `include` filters nothing.
   required: true
   explode: true
   in: query
@@ -448,7 +448,6 @@ include:
     type: array
     items:
       $ref: ./schemas/Tag.yaml
-    minItems: 1
   style: form
 infoPushContentNextCursor:
   name: nextCursor
