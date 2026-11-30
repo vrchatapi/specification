@@ -8,3 +8,4 @@ properties:
       - type: "null"
   displayName:
     type: string
+    description: The name shown for the instance. `null` is refused; an empty string sets it to `""`.

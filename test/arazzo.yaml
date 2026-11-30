@@ -11294,6 +11294,23 @@ workflows:
           - condition: $statusCode == 200
           - condition: $response.body#/displayName == 'renamed'
 
+      - stepId: clear-instance-name
+        operationId: $sourceDescriptions.default.updateInstance
+        parameters:
+          - name: worldId
+            in: path
+            value: wrld_4cf554b4-430c-4f8f-b53e-1f294eed230b
+          - name: instanceId
+            in: path
+            value: $steps.create-instance.outputs.instanceId
+        requestBody:
+          contentType: application/json
+          payload:
+            displayName: ""
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/displayName == ''
+
       - stepId: refuse-null-instance-name
         operationId: $sourceDescriptions.default.updateInstance
         parameters:
