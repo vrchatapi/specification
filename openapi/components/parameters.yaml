@@ -466,6 +466,12 @@ infoPushContentNumber:
     type: integer
     maximum: 50
     minimum: 1
+infoPushDiscover:
+  name: discover
+  required: false
+  in: query
+  schema:
+    type: boolean
 infoPushEntryId:
   name: entryId
   description: The ID of a `ContentShelf` entry.

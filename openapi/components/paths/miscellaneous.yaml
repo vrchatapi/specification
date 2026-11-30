@@ -130,6 +130,7 @@ paths:
       parameters:
         - $ref: ../parameters.yaml#/require
         - $ref: ../parameters.yaml#/include
+        - $ref: ../parameters.yaml#/infoPushDiscover
       security:
         - authCookie: []
       responses:
