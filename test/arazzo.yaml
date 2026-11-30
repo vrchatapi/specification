@@ -6309,6 +6309,32 @@ workflows:
         successCriteria:
           - condition: $statusCode == 404
 
+  - workflowId: cancel-group-transfer-none-pending
+    summary: cancelGroupTransfer refuses a group with no pending transfer
+    inputs:
+      type: object
+      required:
+        - groupId
+      properties:
+        groupId:
+          type: string
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: cancel-group-transfer
+        operationId: $sourceDescriptions.default.cancelGroupTransfer
+        parameters:
+          - name: groupId
+            in: path
+            value: $inputs.groupId
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == "No group transfer to cancel․"
+
   - workflowId: cancel-group-transfer-not-found
     summary: cancelGroupTransfer refuses a resource that does not exist
     parameters:
