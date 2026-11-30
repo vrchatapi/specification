@@ -14281,6 +14281,74 @@ workflows:
         successCriteria:
           - condition: $statusCode == 200
 
+  - workflowId: get-user-prints-paged
+    summary: User prints, one page
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: user-prints
+        operationId: $sourceDescriptions.default.getUserPrints
+        parameters:
+          - name: userId
+            in: path
+            value: $workflows.session.outputs.userId
+          - name: n
+            in: query
+            value: 1
+          - name: offset
+            in: query
+            value: 0
+        successCriteria:
+          - condition: $statusCode == 200
+
+  - workflowId: get-user-prints-negative-n
+    summary: getUserPrints refuses a negative n
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: user-prints
+        operationId: $sourceDescriptions.default.getUserPrints
+        parameters:
+          - name: userId
+            in: path
+            value: $workflows.session.outputs.userId
+          - name: n
+            in: query
+            value: -1
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == "n＝-1 must be a positive integer"
+
+  - workflowId: get-user-prints-negative-offset
+    summary: getUserPrints refuses a negative offset
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: user-prints
+        operationId: $sourceDescriptions.default.getUserPrints
+        parameters:
+          - name: userId
+            in: path
+            value: $workflows.session.outputs.userId
+          - name: offset
+            in: query
+            value: -1
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == "offset＝-1 must be a positive integer"
+
   - workflowId: get-user-prints-unauthenticated
     summary: getUserPrints refuses an anonymous caller
     parameters:

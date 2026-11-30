@@ -32,11 +32,16 @@ paths:
       description: Returns a list of all prints of the user. User id has to be your own userId, as you can't request other user's prints.
       tags:
         - prints
+      parameters:
+        - $ref: ../parameters.yaml#/userPrintsNumber
+        - $ref: ../parameters.yaml#/offset
       security:
         - authCookie: []
       responses:
         "200":
           $ref: ../responses/prints/PrintListResponse.yaml
+        "400":
+          $ref: ../responses/RequestValidationError.yaml
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
         "403":

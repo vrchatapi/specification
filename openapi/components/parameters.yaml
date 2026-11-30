@@ -1202,6 +1202,14 @@ userNoteId:
   in: path
   schema:
     $ref: ./schemas/UserNoteID.yaml
+userPrintsNumber:
+  name: n
+  description: The number of prints to return.
+  required: false
+  in: query
+  schema:
+    type: integer
+    minimum: 0
 usernameQuery:
   name: username
   description: Filter by Username.
