@@ -1,0 +1,5 @@
+title: GroupNameplateAnchor
+type: string
+enum:
+  - centered
+x-incomplete: true

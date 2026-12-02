@@ -38,6 +38,8 @@ properties:
     $ref: ./GroupMemberStatus.yaml
   name:
     type: string
+  nameplateAnchor:
+    $ref: ./GroupNameplateAnchor.yaml
   nameplateId:
     anyOf:
       - $ref: ./Unknown.yaml

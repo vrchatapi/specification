@@ -45,6 +45,8 @@ properties:
     type: boolean
   name:
     type: string
+  nameplateAnchor:
+    $ref: ./GroupNameplateAnchor.yaml
   nameplateId:
     anyOf:
       - $ref: ./Unknown.yaml
