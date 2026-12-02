@@ -58,6 +58,8 @@ properties:
     default: false
   groupAccessType:
     $ref: ./GroupAccessType.yaml
+  hasCapacityForYou:
+    type: boolean
   id:
     $ref: ./InstanceID.yaml
   instanceId:
