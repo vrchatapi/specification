@@ -11309,7 +11309,7 @@ workflows:
             displayName: null
         successCriteria:
           - condition: $statusCode == 400
-          - condition: $response.body#/error/message == "displayName must be a string˸ 'null' - 'object'‚ displayName must be a string˸ 'null'"
+          - condition: $response.body#/error/message == "displayName must be a string˸ 'null' - 'object'"
 
       - stepId: close-instance
         operationId: $sourceDescriptions.default.closeInstance
