@@ -2227,6 +2227,11 @@ workflows:
         successCriteria:
           - condition: $statusCode == 200
         onFailure:
+          - name: cleanup
+            type: goto
+            stepId: delete-group
+            criteria:
+              - condition: $statusCode == 200
           - name: stop
             type: end
 
@@ -3058,6 +3063,11 @@ workflows:
         successCriteria:
           - condition: $statusCode == 200
         onFailure:
+          - name: cleanup
+            type: goto
+            stepId: delete-group
+            criteria:
+              - condition: $statusCode == 200
           - name: stop
             type: end
 
@@ -6534,6 +6544,11 @@ workflows:
           - condition: $response.body#/description == 'Created by the test suite'
           - condition: $response.body#/privacy == 'default'
         onFailure:
+          - name: cleanup
+            type: goto
+            stepId: delete-group
+            criteria:
+              - condition: $statusCode == 200
           - name: stop
             type: end
 
@@ -9896,6 +9911,11 @@ workflows:
         successCriteria:
           - condition: $statusCode == 200
         onFailure:
+          - name: cleanup-instance-group
+            type: goto
+            stepId: delete-instance-group
+            criteria:
+              - condition: $statusCode == 200
           - name: stop
             type: end
 
@@ -9979,6 +9999,11 @@ workflows:
         successCriteria:
           - condition: $statusCode == 200
         onFailure:
+          - name: cleanup-event-group
+            type: goto
+            stepId: delete-event-group
+            criteria:
+              - condition: $statusCode == 200
           - name: cleanup-instance-group
             type: goto
             stepId: delete-instance-group
