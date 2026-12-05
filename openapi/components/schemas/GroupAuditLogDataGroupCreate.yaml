@@ -25,6 +25,10 @@ properties:
     $ref: ./GroupJoinState.yaml
   name:
     type: string
+  nameplateAnchor:
+    anyOf:
+      - $ref: ./Unknown.yaml
+      - type: "null"
   ownerId:
     $ref: ./UserID.yaml
   privacy:
