@@ -18,8 +18,12 @@ properties:
     $ref: ./GroupAuditLogStringListChange.yaml
   name:
     $ref: ./GroupAuditLogStringChange.yaml
+  nameplateAnchor:
+    $ref: ./GroupAuditLogNameplateAnchorChange.yaml
   nameplateId:
-    $ref: ./GroupAuditLogFileIDChange.yaml
+    $ref: ./GroupAuditLogNullableFileIDChange.yaml
+  nameplateVersion:
+    $ref: ./GroupAuditLogNullableIntegerChange.yaml
   rules:
     $ref: ./GroupAuditLogStringChange.yaml
   shortCode:

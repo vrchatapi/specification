@@ -1,0 +1,15 @@
+title: GroupAuditLogNameplateAnchorChange
+type: object
+description: A nameplate anchor before and after an update, `null` where the group had no nameplate image.
+properties:
+  new:
+    anyOf:
+      - $ref: ./GroupNameplateAnchor.yaml
+      - type: "null"
+  old:
+    anyOf:
+      - $ref: ./GroupNameplateAnchor.yaml
+      - type: "null"
+required:
+  - new
+  - old

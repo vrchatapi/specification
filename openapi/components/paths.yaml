@@ -244,6 +244,8 @@
   $ref: "./paths/groups.yaml#/paths/~1groups~1{groupId}~1members~1{userId}"
 "/groups/{groupId}/members/{userId}/roles/{groupRoleId}":
   $ref: "./paths/groups.yaml#/paths/~1groups~1{groupId}~1members~1{userId}~1roles~1{groupRoleId}"
+"/groups/{groupId}/nameplate/image":
+  $ref: "./paths/groups.yaml#/paths/~1groups~1{groupId}~1nameplate~1image"
 "/groups/{groupId}/permissions":
   $ref: "./paths/groups.yaml#/paths/~1groups~1{groupId}~1permissions"
 "/groups/{groupId}/posts":

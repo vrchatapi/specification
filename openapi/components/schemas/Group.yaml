@@ -86,9 +86,9 @@ properties:
       - $ref: ./Unknown.yaml
       - type: "null"
   nameplateUrl:
-    anyOf:
-      - $ref: ./Unknown.yaml
-      - type: "null"
+    type:
+      - string
+      - "null"
   onlineMemberCount:
     type: integer
   ownerId:

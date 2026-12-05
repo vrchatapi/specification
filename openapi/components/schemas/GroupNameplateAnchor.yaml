@@ -1,5 +1,4 @@
 title: GroupNameplateAnchor
-type: string
 enum:
+  - anchored
   - centered
-x-incomplete: true

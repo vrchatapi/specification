@@ -1,0 +1,17 @@
+title: GroupNameplate
+type: object
+properties:
+  nameplateAnchor:
+    $ref: ./GroupNameplateAnchor.yaml
+  nameplateId:
+    anyOf:
+      - $ref: ./FileID.yaml
+      - type: "null"
+  nameplateUrl:
+    type:
+      - string
+      - "null"
+required:
+  - nameplateAnchor
+  - nameplateId
+  - nameplateUrl

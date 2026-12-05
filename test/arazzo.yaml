@@ -8489,6 +8489,249 @@ workflows:
         successCriteria:
           - condition: $statusCode == 403
 
+  - workflowId: group-nameplate-lifecycle
+    summary: Upload a group nameplate image, read it back, delete it
+    inputs:
+      type: object
+      required:
+        - groupId
+      properties:
+        groupId:
+          type: string
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    failureActions:
+      - name: cleanup
+        type: goto
+        stepId: delete-nameplate
+    steps:
+      - stepId: upload-nameplate
+        operationId: $sourceDescriptions.default.uploadGroupNameplateImage
+        parameters:
+          - name: groupId
+            in: path
+            value: $inputs.groupId
+        requestBody:
+          contentType: multipart/form-data
+          payload:
+            file: $file('fixtures/nameplate.png')
+            nameplateAnchor: anchored
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/nameplateAnchor == 'anchored'
+        onFailure:
+          - name: stop
+            type: end
+
+      - stepId: get-nameplate
+        operationId: $sourceDescriptions.default.getGroupNameplateImage
+        parameters:
+          - name: groupId
+            in: path
+            value: $inputs.groupId
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/nameplateAnchor == 'anchored'
+
+      - stepId: get-group
+        operationId: $sourceDescriptions.default.getGroup
+        parameters:
+          - name: groupId
+            in: path
+            value: $inputs.groupId
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/nameplateAnchor == 'anchored'
+
+      - stepId: delete-nameplate
+        operationId: $sourceDescriptions.default.deleteGroupNameplateImage
+        parameters:
+          - name: groupId
+            in: path
+            value: $inputs.groupId
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/nameplateAnchor == 'centered'
+          - condition: $response.body#/nameplateUrl == null
+
+      - stepId: delete-nameplate-again
+        operationId: $sourceDescriptions.default.deleteGroupNameplateImage
+        parameters:
+          - name: groupId
+            in: path
+            value: $inputs.groupId
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/nameplateUrl == null
+
+  - workflowId: upload-group-nameplate-image-invalid-anchor
+    summary: uploadGroupNameplateImage refuses an anchor outside its set
+    inputs:
+      type: object
+      required:
+        - groupId
+      properties:
+        groupId:
+          type: string
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: nameplate
+        operationId: $sourceDescriptions.default.uploadGroupNameplateImage
+        parameters:
+          - name: groupId
+            in: path
+            value: $inputs.groupId
+        requestBody:
+          contentType: multipart/form-data
+          payload:
+            nameplateAnchor: x
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == 'nameplateAnchor must be one of ［＂centered＂‚＂anchored＂］‚ not ＂x＂'
+
+  - workflowId: upload-group-nameplate-image-missing-file
+    summary: uploadGroupNameplateImage refuses a request without an image
+    inputs:
+      type: object
+      required:
+        - groupId
+      properties:
+        groupId:
+          type: string
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: nameplate
+        operationId: $sourceDescriptions.default.uploadGroupNameplateImage
+        parameters:
+          - name: groupId
+            in: path
+            value: $inputs.groupId
+        requestBody:
+          contentType: multipart/form-data
+          payload:
+            nameplateAnchor: anchored
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == '"No image given in request."'
+
+  - workflowId: get-group-nameplate-image-not-member
+    summary: getGroupNameplateImage refuses a caller outside the group
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: nameplate
+        operationId: $sourceDescriptions.default.getGroupNameplateImage
+        parameters:
+          - name: groupId
+            in: path
+            value: grp_3f2a9c14-8d7b-4e05-a6c3-1b9e5d0f7a82
+        successCriteria:
+          - condition: $statusCode == 403
+
+  - workflowId: get-group-nameplate-image-unauthenticated
+    summary: getGroupNameplateImage refuses an anonymous caller
+    parameters:
+      - reference: $components.parameters.userAgent
+    steps:
+      - stepId: nameplate
+        operationId: $sourceDescriptions.default.getGroupNameplateImage
+        parameters:
+          - name: groupId
+            in: path
+            value: grp_00000000-0000-0000-0000-000000000000
+        successCriteria:
+          - condition: $statusCode == 401
+
+  - workflowId: upload-group-nameplate-image-not-member
+    summary: uploadGroupNameplateImage refuses a caller outside the group
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: nameplate
+        operationId: $sourceDescriptions.default.uploadGroupNameplateImage
+        parameters:
+          - name: groupId
+            in: path
+            value: grp_3f2a9c14-8d7b-4e05-a6c3-1b9e5d0f7a82
+        requestBody:
+          contentType: multipart/form-data
+          payload:
+            nameplateAnchor: anchored
+        successCriteria:
+          - condition: $statusCode == 403
+
+  - workflowId: upload-group-nameplate-image-unauthenticated
+    summary: uploadGroupNameplateImage refuses an anonymous caller
+    parameters:
+      - reference: $components.parameters.userAgent
+    steps:
+      - stepId: nameplate
+        operationId: $sourceDescriptions.default.uploadGroupNameplateImage
+        parameters:
+          - name: groupId
+            in: path
+            value: grp_00000000-0000-0000-0000-000000000000
+        requestBody:
+          contentType: multipart/form-data
+          payload:
+            nameplateAnchor: anchored
+        successCriteria:
+          - condition: $statusCode == 401
+
+  - workflowId: delete-group-nameplate-image-not-member
+    summary: deleteGroupNameplateImage refuses a caller outside the group
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: nameplate
+        operationId: $sourceDescriptions.default.deleteGroupNameplateImage
+        parameters:
+          - name: groupId
+            in: path
+            value: grp_3f2a9c14-8d7b-4e05-a6c3-1b9e5d0f7a82
+        successCriteria:
+          - condition: $statusCode == 403
+
+  - workflowId: delete-group-nameplate-image-unauthenticated
+    summary: deleteGroupNameplateImage refuses an anonymous caller
+    parameters:
+      - reference: $components.parameters.userAgent
+    steps:
+      - stepId: nameplate
+        operationId: $sourceDescriptions.default.deleteGroupNameplateImage
+        parameters:
+          - name: groupId
+            in: path
+            value: grp_00000000-0000-0000-0000-000000000000
+        successCriteria:
+          - condition: $statusCode == 401
+
   - workflowId: group-post-lifecycle
     summary: Create a group post, update it, delete it
     inputs:

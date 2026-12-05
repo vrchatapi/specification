@@ -1,0 +1,15 @@
+title: GroupAuditLogNullableFileIDChange
+type: object
+description: A File ID field's value before and after an update, `null` where the field was unset.
+properties:
+  new:
+    anyOf:
+      - $ref: ./FileID.yaml
+      - type: "null"
+  old:
+    anyOf:
+      - $ref: ./FileID.yaml
+      - type: "null"
+required:
+  - new
+  - old
