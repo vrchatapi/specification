@@ -54,6 +54,9 @@ properties:
     examples:
       - none
     minLength: 1
+  major_updated_at:
+    type: string
+    format: date-time
   name:
     type: string
     minLength: 0

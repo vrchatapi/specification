@@ -48,6 +48,9 @@ properties:
     type: boolean
   lowestPrice:
     type: integer
+  major_updated_at:
+    type: string
+    format: date-time
   name:
     type: string
     minLength: 1
@@ -106,6 +109,7 @@ required:
   - id
   - imageUrl
   - listingDate
+  - major_updated_at
   - name
   - performance
   - releaseStatus
