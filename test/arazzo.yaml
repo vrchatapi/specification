@@ -18087,7 +18087,7 @@ workflows:
           - condition: $statusCode == 401
 
   - workflowId: search-active-users
-    summary: Active user search is withdrawn
+    summary: searchActiveUsers refuses a caller without admin credentials
     parameters:
       - reference: $components.parameters.userAgent
     x-security:
@@ -18102,7 +18102,7 @@ workflows:
             in: query
             value: test
         successCriteria:
-          - condition: $statusCode == 404
+          - condition: $statusCode == 403
 
   - workflowId: search-active-users-unauthenticated
     summary: searchActiveUsers refuses an anonymous caller
