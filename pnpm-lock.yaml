@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@redocly/cli@2.62.1': 57e4e0e8cbb208c3c7b8da4eea956fb9571598fb94a4c4eb8670095628574b84
+
 importers:
 
   .:
@@ -31,7 +34,7 @@ importers:
         version: 0.2.0
       '@redocly/cli':
         specifier: ^2.62.1
-        version: 2.62.1
+        version: 2.62.1(patch_hash=57e4e0e8cbb208c3c7b8da4eea956fb9571598fb94a4c4eb8670095628574b84)
       '@redocly/openapi-core':
         specifier: ^2.62.1
         version: 2.62.1
@@ -4599,7 +4602,7 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
-  '@redocly/cli@2.62.1': {}
+  '@redocly/cli@2.62.1(patch_hash=57e4e0e8cbb208c3c7b8da4eea956fb9571598fb94a4c4eb8670095628574b84)': {}
 
   '@redocly/config@0.65.0': {}
 
