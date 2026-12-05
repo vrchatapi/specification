@@ -24,3 +24,4 @@ enum:
   - text.adventure
   - vrcplus.gift
 default: group.announcement
+x-incomplete: true
