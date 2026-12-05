@@ -911,6 +911,14 @@ notificationId:
   in: path
   schema:
     $ref: ./schemas/NotificationID.yaml
+notificationLimit:
+  name: limit
+  description: The maximum number of notifications to get. The route returns no more than one page, and takes no offset.
+  required: false
+  in: query
+  schema:
+    type: integer
+    maximum: 100
 number:
   name: n
   description: The number of objects to return.

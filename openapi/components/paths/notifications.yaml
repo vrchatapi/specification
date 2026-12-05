@@ -150,12 +150,14 @@ paths:
       tags:
         - notifications
       parameters:
-        - $ref: ../parameters.yaml#/limit
+        - $ref: ../parameters.yaml#/notificationLimit
       security:
         - authCookie: []
       responses:
         "200":
           $ref: ../responses/notifications/NotificationV2ListResponse.yaml
+        "400":
+          $ref: ../responses/RequestValidationError.yaml
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
   "/notifications/{notificationId}":

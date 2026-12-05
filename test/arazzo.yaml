@@ -14206,6 +14206,87 @@ workflows:
         successCriteria:
           - condition: $statusCode == 200
 
+  - workflowId: get-notification-v2s-limit-over-maximum
+    summary: getNotificationV2s refuses a limit above 100
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: get-notification-v2s
+        operationId: $sourceDescriptions.default.getNotificationV2s
+        parameters:
+          - name: limit
+            in: query
+            value: 101
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == "limit exceeds maximum value˸ '101'"
+
+  - workflowId: get-notification-v2s-ignores-offset
+    summary: getNotificationV2s returns its page whatever offset says
+    inputs:
+      type: object
+      required:
+        - groupId
+      properties:
+        groupId:
+          type: string
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    failureActions:
+      - name: cleanup
+        type: goto
+        stepId: clear-announcement
+    steps:
+      - stepId: announce
+        operationId: $sourceDescriptions.default.createGroupAnnouncement
+        parameters:
+          - name: groupId
+            in: path
+            value: $inputs.groupId
+        requestBody:
+          contentType: application/json
+          payload:
+            title: Test
+            text: Created by the test suite
+            sendNotification: true
+        successCriteria:
+          - condition: $statusCode == 200
+        onFailure:
+          - name: stop
+            type: end
+
+      - stepId: notifications-past-offset
+        operationId: $sourceDescriptions.default.getNotificationV2s
+        parameters:
+          - name: limit
+            in: query
+            value: 1
+          - name: offset
+            in: query
+            value: 1
+        successCriteria:
+          - condition: $statusCode == 200
+          - context: $response.body
+            condition: $[0][?(@.type == 'group.announcement')]
+            type: jsonpath
+
+      - stepId: clear-announcement
+        operationId: $sourceDescriptions.default.deleteGroupAnnouncement
+        parameters:
+          - name: groupId
+            in: path
+            value: $inputs.groupId
+        successCriteria:
+          - condition: $statusCode == 200
+
   - workflowId: get-notification-v2s-query-parameters
     summary: getNotificationV2s with every fillable query parameter
     parameters:
