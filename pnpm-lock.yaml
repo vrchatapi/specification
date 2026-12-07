@@ -5,7 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  '@redocly/cli@2.62.1': 57e4e0e8cbb208c3c7b8da4eea956fb9571598fb94a4c4eb8670095628574b84
+  '@redocly/cli@2.62.1': 3b3b73a537043d02e7f2974b35e48e30333e24046772aa84db3849c4c2f3007c
 
 importers:
 
@@ -34,7 +34,7 @@ importers:
         version: 0.2.0
       '@redocly/cli':
         specifier: ^2.62.1
-        version: 2.62.1(patch_hash=57e4e0e8cbb208c3c7b8da4eea956fb9571598fb94a4c4eb8670095628574b84)
+        version: 2.62.1(patch_hash=3b3b73a537043d02e7f2974b35e48e30333e24046772aa84db3849c4c2f3007c)
       '@redocly/openapi-core':
         specifier: ^2.62.1
         version: 2.62.1
@@ -4602,7 +4602,7 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
-  '@redocly/cli@2.62.1(patch_hash=57e4e0e8cbb208c3c7b8da4eea956fb9571598fb94a4c4eb8670095628574b84)': {}
+  '@redocly/cli@2.62.1(patch_hash=3b3b73a537043d02e7f2974b35e48e30333e24046772aa84db3849c4c2f3007c)': {}
 
   '@redocly/config@0.65.0': {}
 
