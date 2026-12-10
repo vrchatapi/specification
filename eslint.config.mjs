@@ -84,6 +84,14 @@ export default configure({
 			{
 				pathPattern: ".*",
 				order: [
+					"x-enum-varnames",
+					"x-enum-descriptions",
+					"x-enum-deprecated"
+				]
+			},
+			{
+				pathPattern: ".*",
+				order: [
 					"id",
 					"title",
 					"name",
