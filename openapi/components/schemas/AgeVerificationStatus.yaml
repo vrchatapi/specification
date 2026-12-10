@@ -1,13 +1,18 @@
 title: AgeVerificationStatus
+type: string
 description: |
-  `verified` is obsolete.
-
-  User who have verified and are 18+ can switch to `plus18` status.
-enum:
-  - 18+
-  - hidden
-  - verified
-x-enum-varnames:
-  - plus18
-  - hidden
-  - verified
+  Age verification status of the user:
+  * `18+` (`plus18`) - User is age-verified and 18 or older.
+  * `hidden` - Age verification status is hidden.
+  * `verified` - *(Obsolete)* Legacy verified status.
+oneOf:
+  - title: plus18
+    const: 18+
+    description: User is age-verified and 18 or older.
+  - title: hidden
+    const: hidden
+    description: Age verification status is hidden.
+  - title: verified
+    const: verified
+    deprecated: true
+    description: Obsolete. Legacy verified status.
