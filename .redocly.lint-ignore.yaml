@@ -32,3 +32,8 @@ openapi/components/responses/system/InfoPushContentResponse.yaml:
 openapi/components/responses/system/InfoPushListResponse.yaml:
   no-invalid-media-type-examples:
     - "#/content/application~1json/schema"
+openapi/components/schemas/AgeVerificationStatus.yaml:
+  vrchat/schema-title:
+    - "#/oneOf/0/title"
+    - "#/oneOf/1/title"
+    - "#/oneOf/2/title"

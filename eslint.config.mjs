@@ -86,6 +86,7 @@ export default configure({
 				order: [
 					"id",
 					"title",
+					"const",
 					"name",
 					"deprecated",
 					"$ref",
