@@ -1,6 +1,6 @@
 title: AgreementCode
-const: content.copyright.owned
 description: The type of agreement.
 default: content.copyright.owned
+const: content.copyright.owned
 examples:
   - content.copyright.owned
