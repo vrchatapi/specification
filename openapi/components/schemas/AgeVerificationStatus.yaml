@@ -1,8 +1,11 @@
+# eslint-disable yaml/sort-sequence-values
 title: AgeVerificationStatus
 description: |
-  `verified` is obsolete.
+  Age verification status of the user.
 
-  User who have verified and are 18+ can switch to `plus18` status.
+  If the user is not age verified, the status is always `hidden` and cannot be changed.
+  If the user is age verified and is 18+, the status can be changed to either `hidden` or `plus18`.
+  The current user profile can be checked reliably for 18+ status using the `isAdult` member.
 enum:
   - 18+
   - hidden
@@ -11,3 +14,11 @@ x-enum-varnames:
   - plus18
   - hidden
   - verified
+x-enum-descriptions:
+  - User is age-verified and 18 or older.
+  - Age verification status is hidden.
+  - Obsolete. Legacy verified status.
+x-enum-deprecated:
+  - false
+  - false
+  - true
