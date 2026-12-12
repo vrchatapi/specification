@@ -1,9 +1,12 @@
 title: WebsocketMessageUnknown
 type: object
-description: A websocket message whose `type` has no schema of its own.
+description: A websocket message whose `type` has no schema of its own, or an error, which carries `err` and no `type`.
+additionalProperties: true
 properties:
   content:
     $ref: ./Unknown.yaml
+  err:
+    type: string
   type:
     type: string
     not:
@@ -37,5 +40,8 @@ properties:
         - user-badge-unassigned
         - user-location
         - user-update
-required:
-  - type
+anyOf:
+  - required:
+      - type
+  - required:
+      - err
