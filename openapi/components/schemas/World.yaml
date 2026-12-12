@@ -1,6 +1,8 @@
 title: World
 type: object
 properties:
+  aiDisclosure:
+    type: string
   authorIconUrl:
     type: string
     examples:
@@ -165,6 +167,7 @@ properties:
       - 9988675
     minimum: 0
 required:
+  - aiDisclosure
   - authorId
   - authorName
   - capacity

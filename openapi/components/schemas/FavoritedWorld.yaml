@@ -1,6 +1,8 @@
 title: FavoritedWorld
 type: object
 properties:
+  aiDisclosure:
+    type: string
   authorId:
     $ref: ./UserID.yaml
   authorName:
