@@ -18480,6 +18480,27 @@ workflows:
         successCriteria:
           - condition: $statusCode == 401
 
+  - workflowId: create-world-ai-disclosure-too-long
+    summary: createWorld refuses an aiDisclosure longer than 512 characters
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: create-world
+        operationId: $sourceDescriptions.default.createWorld
+        requestBody:
+          contentType: application/json
+          payload:
+            aiDisclosure: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+        successCriteria:
+          - condition: $statusCode == 400
+          - context: $response.body#/error/message
+            condition: aiDisclosure exceeds maximum string length
+            type: regex
+
   - workflowId: create-world-invalid-release-status
     summary: createWorld refuses a releaseStatus it does not know
     parameters:
@@ -18808,6 +18829,25 @@ workflows:
           - condition: $statusCode == 200
           - condition: $response.body#/id == 'wrld_4cf554b4-430c-4f8f-b53e-1f294eed230b'
           - condition: $response.body#/storeId != null
+
+  - workflowId: get-world-ai-disclosure
+    summary: A world that describes its AI usage
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: ai-disclosure
+        operationId: $sourceDescriptions.default.getWorld
+        parameters:
+          - name: worldId
+            in: path
+            value: wrld_4829a38c-7689-42a3-b28d-b658284f6a35
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/aiDisclosure != ''
 
   - workflowId: get-world-not-found
     summary: getWorld refuses a resource that does not exist
@@ -19492,6 +19532,31 @@ workflows:
           payload: {}
         successCriteria:
           - condition: $statusCode == 403
+
+  - workflowId: update-world-ai-disclosure-too-long
+    summary: updateWorld refuses an aiDisclosure longer than 512 characters
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: update-world
+        operationId: $sourceDescriptions.default.updateWorld
+        parameters:
+          - name: worldId
+            in: path
+            value: wrld_00000000-0000-0000-0000-000000000000
+        requestBody:
+          contentType: application/json
+          payload:
+            aiDisclosure: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+        successCriteria:
+          - condition: $statusCode == 400
+          - context: $response.body#/error/message
+            condition: aiDisclosure exceeds maximum string length
+            type: regex
 
   - workflowId: update-world-unauthenticated
     summary: updateWorld refuses an anonymous caller

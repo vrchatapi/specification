@@ -1,6 +1,9 @@
 title: CreateWorldRequest
 type: object
 properties:
+  aiDisclosure:
+    type: string
+    maxLength: 512
   assetUrl:
     type: string
     minLength: 1
