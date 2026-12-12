@@ -3,6 +3,8 @@ type: object
 properties:
   acceptedTOSVersion:
     type: integer
+  ageVerificationStatus:
+    $ref: ../schemas/AgeVerificationStatus.yaml
   allowAvatarCopying:
     type: boolean
   allowWorldsToCountFriendsInInstance:
