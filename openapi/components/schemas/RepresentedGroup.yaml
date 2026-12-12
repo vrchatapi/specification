@@ -47,3 +47,5 @@ properties:
     $ref: ./GroupPrivacy.yaml
   shortCode:
     $ref: ./GroupShortCode.yaml
+  storeId:
+    $ref: ./StoreID.yaml
