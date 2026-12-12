@@ -13,3 +13,9 @@ properties:
     $ref: ./GroupID.yaml
   name:
     type: string
+  nameplateAnchor:
+    $ref: ./GroupNameplateAnchor.yaml
+  nameplateUrl:
+    anyOf:
+      - $ref: ./Unknown.yaml
+      - type: "null"

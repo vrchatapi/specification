@@ -84,6 +84,10 @@ paths:
                 type: string
         "400":
           $ref: ../responses/system/DownloadSourceCodeAccessError.yaml
+        "401":
+          $ref: ../responses/system/FrontendVariantLoginRequiredError.yaml
+        "403":
+          $ref: ../responses/system/FrontendVariantAdminOnlyError.yaml
   /frontend/branches:
     get:
       operationId: getFrontendBranches
@@ -121,15 +125,12 @@ paths:
       summary: Show Information Notices
       description: |-
         IPS (Info Push System) is a system for VRChat to push out dynamic information to the client. This is primarily used by the Quick-Menu info banners, but can also be used to e.g. alert you to update your game to the latest version.
-
-        `include` is used to query what Information Pushes should be included in the response. If include is missing or empty, then no notices will normally be returned. This is an "any of" search.
-
-        `require` is used to limit what Information Pushes should be included in the response. This is usually used in combination with `include`, and is an "all of" search.
       tags:
         - miscellaneous
       parameters:
         - $ref: ../parameters.yaml#/require
         - $ref: ../parameters.yaml#/include
+        - $ref: ../parameters.yaml#/infoPushDiscover
       security:
         - authCookie: []
       responses:
@@ -137,6 +138,29 @@ paths:
           $ref: ../responses/system/InfoPushListResponse.yaml
         "400":
           $ref: ../responses/RequestValidationError.yaml
+  /infoPush/{entryId}/content:
+    parameters:
+      - $ref: ../parameters.yaml#/infoPushEntryId
+    get:
+      operationId: getInfoPushContent
+      summary: Get Content Shelf Results
+      description: Runs the `contentSource` of a `ContentShelf` entry and returns its results. It runs the source's own `params`, including filters the account may not pass to the source's endpoint directly.
+      tags:
+        - miscellaneous
+      parameters:
+        - $ref: ../parameters.yaml#/infoPushContentNumber
+        - $ref: ../parameters.yaml#/infoPushContentNextCursor
+      security:
+        - authCookie: []
+      responses:
+        "200":
+          $ref: ../responses/system/InfoPushContentResponse.yaml
+        "400":
+          $ref: ../responses/RequestValidationError.yaml
+        "401":
+          $ref: ../responses/MissingCredentialsError.yaml
+        "404":
+          $ref: ../responses/system/ShelfNotFoundError.yaml
   /js/app.js:
     get:
       operationId: getJavaScript
@@ -157,6 +181,10 @@ paths:
                 type: string
         "400":
           $ref: ../responses/system/DownloadSourceCodeAccessError.yaml
+        "401":
+          $ref: ../responses/system/FrontendVariantLoginRequiredError.yaml
+        "403":
+          $ref: ../responses/system/FrontendVariantAdminOnlyError.yaml
   /permissions:
     get:
       operationId: getPermissions
@@ -193,19 +221,14 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              properties:
-                name:
-                  type: string
-                ownerId:
-                  $ref: ../schemas/UserID.yaml
-              required:
-                - name
+              $ref: ../requests/CreatePermissionRequest.yaml
       security:
         - authCookie: []
       responses:
         "200":
           $ref: ../responses/permissions/PermissionResponse.yaml
+        "400":
+          $ref: ../responses/RequestValidationError.yaml
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
         "403":
@@ -237,12 +260,7 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              properties:
-                name:
-                  type: string
-                ownerId:
-                  $ref: ../schemas/UserID.yaml
+              $ref: ../requests/UpdatePermissionRequest.yaml
       security:
         - authCookie: []
       responses:

@@ -1,0 +1,4 @@
+title: WorldMetadataValue
+oneOf:
+  - $ref: ./WorldMetadataObject.yaml
+  - $ref: ./WorldMetadataArray.yaml

@@ -1,0 +1,6 @@
+title: DynamicContentRowResultsInclusion
+type: string
+enum:
+  - include
+  - skip
+x-incomplete: true

@@ -1,0 +1,17 @@
+title: DeviceAuthInfoGeolocation
+type: object
+description: The approximate location of the device that created the code.
+properties:
+  city:
+    type: string
+  country:
+    type: string
+  region:
+    type: string
+  regionCode:
+    type: string
+required:
+  - city
+  - country
+  - region
+  - regionCode

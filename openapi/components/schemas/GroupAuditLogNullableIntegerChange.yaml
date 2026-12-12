@@ -1,0 +1,15 @@
+title: GroupAuditLogNullableIntegerChange
+type: object
+description: An integer field's value before and after an update, `null` where the field was unset.
+properties:
+  new:
+    type:
+      - integer
+      - "null"
+  old:
+    type:
+      - integer
+      - "null"
+required:
+  - new
+  - old

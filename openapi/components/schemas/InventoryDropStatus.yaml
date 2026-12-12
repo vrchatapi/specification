@@ -1,0 +1,8 @@
+title: InventoryDropStatus
+type: string
+enum:
+  - active
+  - draft
+  - live
+  - scheduled
+x-incomplete: true

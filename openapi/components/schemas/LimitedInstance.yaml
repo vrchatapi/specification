@@ -1,11 +1,17 @@
 title: LimitedInstance
 type: object
 properties:
+  accessType:
+    $ref: ./InstanceAccessType.yaml
   active:
     type: boolean
     default: true
     examples:
       - true
+  calendarEntryId:
+    anyOf:
+      - $ref: ./CalendarID.yaml
+      - type: "null"
   capacity:
     type: integer
     examples:
@@ -17,8 +23,9 @@ properties:
       - type: "null"
   creationLanguages:
     type: array
+    description: The `languages` the instance was created with.
     items:
-      $ref: ./Unknown.yaml
+      $ref: ./LanguageTag.yaml
   description:
     type:
       - string
@@ -26,7 +33,7 @@ properties:
   disabledPropAbilities:
     type: array
     items:
-      $ref: ./Unknown.yaml
+      type: string
   displayName:
     type:
       - string
@@ -36,12 +43,23 @@ properties:
       - $ref: ./InstanceVibeID.yaml
       - type: "null"
   dominantLanguage:
-    type: string
+    $ref: ./LanguageTag.yaml
+    description: Empty while the instance has no users.
+  friendIcons:
+    type: array
+    items:
+      $ref: ./Unknown.yaml
+  friendOccupants:
+    type: array
+    items:
+      $ref: ./Unknown.yaml
   full:
     type: boolean
     default: false
   groupAccessType:
     $ref: ./GroupAccessType.yaml
+  hasCapacityForYou:
+    type: boolean
   id:
     $ref: ./InstanceID.yaml
   instanceId:
@@ -52,9 +70,7 @@ properties:
     type: array
     description: The keys of languageRatio, ordered by their share of the instance.
     items:
-      type: string
-      examples:
-        - en
+      $ref: ./LanguageTag.yaml
   languagesIso639:
     type: array
     items:
@@ -70,8 +86,20 @@ properties:
     examples:
       - 6
     minimum: 0
+  ownerIconUrl:
+    type:
+      - string
+      - "null"
+    description: The icon of the group `ownerId` names, or `null` when `ownerId` is.
+    examples:
+      - https://api.vrchat.cloud/api/1/image/file_529e2aec-7b4c-4c70-a3d4-9bca28580ccd/1/512
   ownerId:
     $ref: ./InstanceOwnerId.yaml
+  ownerName:
+    type:
+      - string
+      - "null"
+    description: The `name` of the group `ownerId` names, or `null` when `ownerId` is.
   permanent:
     type: boolean
     default: false
@@ -122,7 +150,9 @@ properties:
   userIcons:
     type: array
     items:
-      type: string
+      type:
+        - string
+        - "null"
       examples:
         - https://api.vrchat.cloud/api/1/image/file_12ca2b06-c08d-4023-b06f-b60691d9946e/1/256
   vibeIds:
@@ -134,15 +164,18 @@ properties:
   worldId:
     $ref: ./WorldID.yaml
 required:
+  - accessType
   - active
+  - calendarEntryId
   - capacity
   - categoryId
   - creationLanguages
   - description
   - disabledPropAbilities
-  - displayName
   - displayVibeId
   - dominantLanguage
+  - friendIcons
+  - friendOccupants
   - full
   - id
   - instanceId
@@ -152,7 +185,9 @@ required:
   - location
   - minimumAvatarPerformance
   - n_users
+  - ownerIconUrl
   - ownerId
+  - ownerName
   - permanent
   - photonRegion
   - platforms

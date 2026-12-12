@@ -1,8 +1,6 @@
 title: NotificationV2Category
 type: string
-examples:
-  - >
-    Event:
-      value: event
-    Group:
-      value: social.group
+enum:
+  - event
+  - social.group
+x-incomplete: true

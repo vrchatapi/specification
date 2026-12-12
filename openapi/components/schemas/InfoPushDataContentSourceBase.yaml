@@ -1,0 +1,27 @@
+title: InfoPushDataContentSourceBase
+type: object
+properties:
+  computedParams:
+    $ref: ./InfoPushDataContentSourceComputedParams.yaml
+  method:
+    type: string
+    enum:
+      - GET
+    x-incomplete: true
+  pagination:
+    anyOf:
+      - $ref: ./InfoPushDataContentSourcePagination.yaml
+      - type: "null"
+  paramModifiability:
+    $ref: ./InfoPushDataContentSourceParamModifiability.yaml
+  schemaVersion:
+    type: integer
+    enum:
+      - 1
+    x-incomplete: true
+required:
+  - computedParams
+  - method
+  - pagination
+  - paramModifiability
+  - schemaVersion

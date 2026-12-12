@@ -18,6 +18,8 @@ paths:
       responses:
         "200":
           $ref: ../responses/files/AdminAssetBundleResponse.yaml
+        "401":
+          $ref: ../responses/MissingCredentialsError.yaml
   /agreement:
     get:
       operationId: getContentAgreementStatus
@@ -160,38 +162,14 @@ paths:
         content:
           multipart/form-data:
             schema:
-              type: object
-              properties:
-                animationStyle:
-                  $ref: ../schemas/ImageAnimationStyle.yaml
-                file:
-                  type: string
-                  description: The binary blob of the png file.
-                  format: binary
-                frames:
-                  type: integer
-                  description: Required for animated images. Total number of frames of the spritesheet to be animated.
-                  maximum: 64
-                  minimum: 2
-                framesOverTime:
-                  type: integer
-                  description: Required for animated images. Animation frames per second.
-                  maximum: 64
-                  minimum: 1
-                loopStyle:
-                  $ref: ../schemas/ImageLoopStyle.yaml
-                maskTag:
-                  $ref: ../schemas/ImageMask.yaml
-                tag:
-                  $ref: ../schemas/ImagePurpose.yaml
-              required:
-                - file
-                - tag
+              $ref: ../requests/UploadImageRequest.yaml
       security:
         - authCookie: []
       responses:
         "200":
           $ref: ../responses/files/FileResponse.yaml
+        "401":
+          $ref: ../responses/MissingCredentialsError.yaml
   "/file/{fileId}":
     parameters:
       - $ref: ../parameters.yaml#/fileId
@@ -224,6 +202,8 @@ paths:
       responses:
         "200":
           $ref: ../responses/files/FileResponse.yaml
+        "400":
+          $ref: ../responses/RequestValidationError.yaml
     delete:
       operationId: deleteFile
       summary: Delete File
@@ -308,6 +288,8 @@ paths:
       responses:
         "200":
           $ref: ../responses/files/FileResponse.yaml
+        "401":
+          $ref: ../responses/MissingCredentialsError.yaml
   "/file/{fileId}/{versionId}/{fileType}/start":
     parameters:
       - $ref: ../parameters.yaml#/fileId
@@ -356,6 +338,8 @@ paths:
       responses:
         "200":
           $ref: ../responses/files/FileVersionUploadStatusResponse.yaml
+        "401":
+          $ref: ../responses/MissingCredentialsError.yaml
   /files:
     get:
       operationId: getFiles
@@ -383,6 +367,8 @@ paths:
       responses:
         "200":
           $ref: ../responses/files/FileListResponse.yaml
+        "401":
+          $ref: ../responses/MissingCredentialsError.yaml
   /gallery:
     post:
       operationId: uploadGalleryImage
@@ -394,19 +380,14 @@ paths:
         content:
           multipart/form-data:
             schema:
-              type: object
-              properties:
-                file:
-                  type: string
-                  description: The binary blob of the png file.
-                  format: binary
-              required:
-                - file
+              $ref: ../requests/UploadGalleryImageRequest.yaml
       security:
         - authCookie: []
       responses:
         "200":
           $ref: ../responses/files/FileResponse.yaml
+        "401":
+          $ref: ../responses/MissingCredentialsError.yaml
   /icon:
     post:
       operationId: uploadIcon
@@ -418,19 +399,14 @@ paths:
         content:
           multipart/form-data:
             schema:
-              type: object
-              properties:
-                file:
-                  type: string
-                  description: The binary blob of the png file.
-                  format: binary
-              required:
-                - file
+              $ref: ../requests/UploadIconRequest.yaml
       security:
         - authCookie: []
       responses:
         "200":
           $ref: ../responses/files/FileResponse.yaml
+        "401":
+          $ref: ../responses/MissingCredentialsError.yaml
 components:
   securitySchemes:
     $ref: ../securitySchemes.yaml

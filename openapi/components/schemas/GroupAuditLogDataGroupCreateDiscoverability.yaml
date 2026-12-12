@@ -1,0 +1,25 @@
+title: GroupAuditLogDataGroupCreateDiscoverability
+type: object
+properties:
+  isDiscoverableComputed:
+    type: boolean
+  isModerationDiscoverable:
+    type: boolean
+  isModerationDiscoverableReason:
+    anyOf:
+      - $ref: ./Unknown.yaml
+      - type: "null"
+  isOverrideDiscoverable:
+    anyOf:
+      - $ref: ./Unknown.yaml
+      - type: "null"
+  isOverrideDiscoverableReason:
+    anyOf:
+      - $ref: ./Unknown.yaml
+      - type: "null"
+required:
+  - isDiscoverableComputed
+  - isModerationDiscoverable
+  - isModerationDiscoverableReason
+  - isOverrideDiscoverable
+  - isOverrideDiscoverableReason

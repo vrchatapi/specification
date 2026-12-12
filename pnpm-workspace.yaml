@@ -6,3 +6,5 @@ allowBuilds:
   esbuild: true
   protobufjs: true
   unrs-resolver: true
+patchedDependencies:
+  "@redocly/cli@2.62.1": patches/@redocly__cli@2.62.1.patch

@@ -2,13 +2,15 @@ title: WebsocketMessageUnknown
 type: object
 description: A websocket message whose `type` has no schema of its own.
 properties:
-  content: {}
+  content:
+    $ref: ./Unknown.yaml
   type:
     type: string
     not:
       enum:
         - clear-notification
         - content-refresh
+        - economy-update
         - friend-active
         - friend-add
         - friend-delete
@@ -21,8 +23,10 @@ properties:
         - group-member-updated
         - group-role-updated
         - hide-notification
+        - instance-closed
         - instance-queue-joined
         - instance-queue-ready
+        - modified-image-update
         - notification
         - notification-v2
         - notification-v2-delete

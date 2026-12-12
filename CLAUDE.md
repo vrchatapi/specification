@@ -23,7 +23,12 @@ jq -r '[.log.entries[] | select(.request.url | contains("/users/")) | .response.
 - `nullable: true` means JSON `null` was captured. A field that is sometimes
   absent is not nullable.
 - Close an `enum` only when the set is known. Two observed values do not make a
-  set; a generated client will reject the third.
+  set; a generated client will reject the third. Until it is known, write the
+  values seen so far as the `enum` and mark it `x-incomplete: true`:
+  `vrchat/incomplete-enums` keeps the `enum` in `dist/openapi-test.yaml`, so the
+  suite fails on a new value, and turns it into `examples` everywhere else, so
+  clients stay open to it. Every bundle keeps `x-incomplete`, so a generator can
+  still offer the known values, as TypeScript's `'a' | 'b' | (string & {})`.
 - `/config` returns decoy properties, plausible-looking names VRChat rerolls at
   random. Never document one, and keep `APIConfig` `additionalProperties: true`.
 
@@ -43,6 +48,8 @@ suite merely failed to reach.
 `{}`, a value only ever `null`, and a property no response has carried all mean
 the same thing: no workflow reaches the case that would settle it. Add the
 workflow to `test/arazzo.yaml`; never close the gap by guessing.
+
+Write such a value as `$ref: Unknown`, and as `anyOf: [$ref: Unknown, {type: "null"}]` once a `null` is captured: `null` is evidence, not an unknown. `vrchat/reject-unknown` makes `Unknown` reject every value in `dist/openapi-test.yaml`, so the suite fails wherever it captures one, until the spec describes it.
 
 `required` cuts both ways. A property every observed response carries but that
 `required` omits is either required, or missing the workflow that shows it
@@ -176,16 +183,9 @@ lands, and fix the links in any release notes that named it.
 
 ## One object, one file
 
-Every object schema lives in its own file under `openapi/components/schemas` and
-is reached by `$ref`. An object written inline inside another schema has no name,
-so each generated client invents its own, and a second schema that needs the same
-shape has to restate it.
+Every object schema, and every union of two or more types, lives in its own file under `openapi/components/schemas` and is reached by `$ref`. One written inline inside another schema has no name, so each generated client invents its own, and a second schema that needs the same shape has to restate it. A `$ref` made nullable with `anyOf: [$ref, {type: "null"}]` is not a union: clients read it as the referenced type.
 
-`vrchat/no-nested-object` is what catches this. A schema in its own file carries a
-title taken from that file, so an object without one is still nested somewhere;
-the rule reports each one once, against the file it is written in. Pull the
-object out rather than adding a `title` in place, which would silence the rule
-without moving anything.
+`vrchat/no-nested-object` is what catches this. A schema in its own file carries a title taken from that file, so one without a title is still nested somewhere; the rule reports each one once, against the file it is written in. Pull the schema out rather than adding a `title` in place, which would silence the rule without moving anything.
 
 A schema pulled out for one field of another is named after that parent, then the field, dropping the word they share: the `productType` of `CreateProductRequest` is `CreateProductRequestType`, the `region` of `CreateInstanceRequest` is `CreateInstanceRequestRegion`. Where a request accepts fewer values than the shared schema its responses use, it gets one of these rather than narrowing the shared one, and the shared one extends it with what only responses carry: `InstanceRegion` is `anyOf` `CreateInstanceRequestRegion` and `const: unknown`. JSON Schema has no other way to extend an enum ([json-schema-spec#979](https://github.com/json-schema-org/json-schema-spec/issues/979)), and openapi-generator merges such an `anyOf` back into one enum by default ([`SIMPLIFY_ONEOF_ANYOF_ENUM`](https://openapi-generator.tech/docs/customization/)).
 
@@ -221,7 +221,7 @@ Never add a YAML comment. A fact about the API belongs in a `description`.
 - The suite resolves `operationId` against the bundle, so a new path needs an
   entry in `openapi/components/paths.yaml` as well as its file under
   `openapi/components/paths/`. Without it every step naming the operation fails
-  as `Unknown operationId`.
+  as `Unknown operationId`, and `vrchat/no-unlisted-paths` fails the lint.
 - `pnpm test` validates against `dist/`, never `openapi/`. Run `pnpm bundle`
   first: a stale bundle passes checks the current schema fails, and hides the
   schema drift a fresh one reports.
@@ -248,8 +248,7 @@ Never add a YAML comment. A fact about the API belongs in a `description`.
 | `pnpm lint` | redocly, eslint, arazzo |
 | `pnpm test` | drive the suite against the live API |
 | `pnpm test -w session -w <workflowId>` | one workflow, plus the session it reads |
-| `pnpm test:coverage` | what the traffic never reached |
-| `pnpm test:drift` | where traffic and description disagree |
+| `pnpm test:drift` | where traffic and description disagree, and how much of the description it reached |
 | `pnpm test:downlevel` | test and build `packages/redocly-plugin-downlevel` |
 | `pnpm test:versions` | lint the downleveled bundles as the version they declare |
 | `sh test/report.sh` | the last run's failures as Markdown |
@@ -258,7 +257,7 @@ Never add a YAML comment. A fact about the API belongs in a `description`.
 `pnpm test` reuses the cached session in `test/.out/`; delete
 `test/.out/session` to force a fresh login.
 
-Every CI `test` run uploads three artifacts, kept for the repository's artifact retention: `redocly-test.har`, the capture; `redocly-test.json`, the `respect` report; and `redocly-test-drift.json`, every drift finding, where the log shows at most a thousand. Read what CI saw with `gh run download <run-id> -n redocly-test.har -D <dir>` rather than rerunning the suite. CI and a local run drive the same account and fixture group, so never start a full local run while a CI `test` job is in progress.
+Every CI `test` run uploads four artifacts, kept for the repository's artifact retention: `redocly-test.har`, the capture; `redocly-test.json`, the `respect` report; `redocly-test-drift.json`, every drift finding, where the log shows at most a thousand; and `redocly-test-coverage.json`, each operation's covered and missing parameters, properties and response codes. Read what CI saw with `gh run download <run-id> -n redocly-test.har -D <dir>` rather than rerunning the suite. CI and a local run drive the same account and fixture group, so never start a full local run while a CI `test` job is in progress.
 
 `oasdiff` (`~/go/bin/oasdiff`) diffs a release bundle against `dist/`. Read
 `docs/writing-changelogs.md` before writing release notes.

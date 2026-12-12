@@ -1,0 +1,19 @@
+title: GroupAuditLogDataGroupInstanceCreate
+type: object
+properties:
+  calendarEntryId:
+    description: The calendar entry ID if the instance was created from a calendar event.
+    anyOf:
+      - $ref: ./CalendarID.yaml
+      - type: "null"
+  groupAccessType:
+    $ref: ./GroupAccessType.yaml
+  roleIds:
+    description: The role IDs that have access to the instance.
+    anyOf:
+      - $ref: ./GroupRoleIDList.yaml
+      - type: "null"
+required:
+  - calendarEntryId
+  - groupAccessType
+  - roleIds

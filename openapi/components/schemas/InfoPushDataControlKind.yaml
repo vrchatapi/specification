@@ -1,0 +1,5 @@
+title: InfoPushDataControlKind
+type: string
+enum:
+  - filter
+x-incomplete: true

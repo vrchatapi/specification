@@ -5,6 +5,8 @@ description: |-
   * `friends` field is only present if InstanceType is `friends` aka "Friends", and is instance creator.
   * `private` field is only present if InstanceType is `private` aka "Invite" or "Invite+", and is instance creator.
 properties:
+  accessType:
+    $ref: ./InstanceAccessType.yaml
   active:
     type: boolean
     default: true
@@ -46,8 +48,9 @@ properties:
     $ref: ./InstanceContentSettings.yaml
   creationLanguages:
     type: array
+    description: The `languages` the instance was created with.
     items:
-      $ref: ./Unknown.yaml
+      $ref: ./LanguageTag.yaml
   creatorId:
     anyOf:
       - $ref: ./UserID.yaml
@@ -59,7 +62,7 @@ properties:
   disabledPropAbilities:
     type: array
     items:
-      $ref: ./Unknown.yaml
+      type: string
   displayName:
     type:
       - string
@@ -69,7 +72,10 @@ properties:
       - $ref: ./InstanceVibeID.yaml
       - type: "null"
   dominantLanguage:
-    type: string
+    description: Empty while the instance has no users.
+    anyOf:
+      - $ref: ./LanguageTag.yaml
+      - type: "null"
   friends:
     $ref: ./UserID.yaml
   full:
@@ -89,6 +95,8 @@ properties:
     type: boolean
   hidden:
     $ref: ./UserID.yaml
+  hypeTrain:
+    $ref: ./InstanceHypeTrain.yaml
   id:
     $ref: ./InstanceID.yaml
   instanceId:
@@ -103,9 +111,7 @@ properties:
     type: array
     description: The keys of languageRatio, ordered by their share of the instance.
     items:
-      type: string
-      examples:
-        - en
+      $ref: ./LanguageTag.yaml
   languagesIso639:
     type: array
     items:
@@ -210,6 +216,7 @@ properties:
   worldId:
     $ref: ./WorldID.yaml
 required:
+  - accessType
   - clientNumber
   - full
   - id

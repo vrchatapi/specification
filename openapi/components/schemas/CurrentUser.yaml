@@ -44,8 +44,9 @@ properties:
   authToken:
     type: string
     description: The auth token for NEWLY REGISTERED ACCOUNTS ONLY (/auth/register)
+    format: password
   bannerColor:
-    $ref: ./Color.yaml
+    $ref: ./ColorOrEmpty.yaml
   bannerType:
     $ref: ./BannerType.yaml
   bannerUrl:
@@ -187,7 +188,7 @@ properties:
   platform_history:
     type: array
     items:
-      $ref: ./PlatformHistoryEntry.yaml
+      $ref: ./PlatformHistoryItem.yaml
   presence:
     $ref: ./CurrentUserPresence.yaml
   profileEffect:
@@ -225,7 +226,9 @@ properties:
     items:
       $ref: ./Tag.yaml
   temporaryExpiryDate:
-    $ref: ./Unknown.yaml
+    anyOf:
+      - $ref: ./Unknown.yaml
+      - type: "null"
   travelingToInstance:
     type: string
   travelingToLocation:
@@ -258,8 +261,7 @@ properties:
       - "null"
   username:
     type: string
-    description: Your own unique name, used during login. Distinct from
-      `displayName`, and never returned for another user.
+    description: Your own unique name, used during login. Distinct from `displayName`, and never returned for another user.
   usesGeneratedPassword:
     type: boolean
   viveId:
@@ -290,6 +292,7 @@ required:
   - id
   - isAdult
   - isFriend
+  - last_activity
   - last_login
   - last_mobile
   - last_platform

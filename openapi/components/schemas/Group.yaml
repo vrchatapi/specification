@@ -36,6 +36,8 @@ properties:
     type: array
     items:
       $ref: ./GroupGallery.yaml
+  groupId:
+    $ref: ./GroupID.yaml
   iconId:
     type:
       - string
@@ -77,10 +79,16 @@ properties:
       - type: "null"
   name:
     type: string
+  nameplateAnchor:
+    $ref: ./GroupNameplateAnchor.yaml
   nameplateId:
-    $ref: ./Unknown.yaml
+    anyOf:
+      - $ref: ./Unknown.yaml
+      - type: "null"
   nameplateUrl:
-    $ref: ./Unknown.yaml
+    type:
+      - string
+      - "null"
   onlineMemberCount:
     type: integer
   ownerId:

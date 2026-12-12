@@ -1,0 +1,5 @@
+title: CalendarEventDiscoverySort
+enum:
+  - follows_descending
+  - startTime_ascending
+  - startTime_descending

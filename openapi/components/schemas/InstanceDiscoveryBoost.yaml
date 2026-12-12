@@ -1,0 +1,8 @@
+title: InstanceDiscoveryBoost
+enum:
+  - ALL
+  - friends
+  - myEvents
+  - myFavoriteWorlds
+  - myGroupEvents
+  - myGroups

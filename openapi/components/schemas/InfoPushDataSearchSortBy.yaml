@@ -1,0 +1,6 @@
+title: InfoPushDataSearchSortBy
+type: string
+enum:
+  - popular
+  - relevance
+x-incomplete: true

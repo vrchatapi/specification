@@ -1,0 +1,6 @@
+title: InfoPushDataSearchContent
+type: string
+enum:
+  - world
+  - worlds
+x-incomplete: true

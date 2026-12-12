@@ -1,0 +1,4 @@
+title: DeviceCodeStatus
+oneOf:
+  - $ref: ./DeviceCodePending.yaml
+  - $ref: ./DeviceCodeApproved.yaml

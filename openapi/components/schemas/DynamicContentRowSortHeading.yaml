@@ -1,0 +1,19 @@
+title: DynamicContentRowSortHeading
+type: string
+enum:
+  - active
+  - heat
+  - hotness
+  - labs
+  - listingDate
+  - name
+  - order
+  - publication
+  - random
+  - recent
+  - shuffle
+  - trendRank
+  - trending
+  - updated
+minLength: 1
+x-incomplete: true

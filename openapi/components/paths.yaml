@@ -1,11 +1,7 @@
-/Admin/transactions:
-  $ref: "./paths/economy.yaml#/paths/~1Admin~1transactions"
-"/Admin/transactions/{transactionId}":
-  $ref: "./paths/economy.yaml#/paths/~1Admin~1transactions~1{transactionId}"
-/Steam/transactions:
-  $ref: "./paths/economy.yaml#/paths/~1Steam~1transactions"
-"/Steam/transactions/{transactionId}":
-  $ref: "./paths/economy.yaml#/paths/~1Steam~1transactions~1{transactionId}"
+/admin/transactions:
+  $ref: "./paths/economy.yaml#/paths/~1admin~1transactions"
+"/admin/transactions/{transactionId}":
+  $ref: "./paths/economy.yaml#/paths/~1admin~1transactions~1{transactionId}"
 "/adminassetbundles/{adminAssetBundleId}":
   $ref: "./paths/files.yaml#/paths/~1adminassetbundles~1{adminAssetBundleId}"
 /ageVerification/status:
@@ -24,8 +20,18 @@
   $ref: "./paths/authentication.yaml#/paths/~1auth"
 /auth/confirmEmail:
   $ref: "./paths/authentication.yaml#/paths/~1auth~1confirmEmail"
+/auth/device/approve:
+  $ref: "./paths/authentication.yaml#/paths/~1auth~1device~1approve"
+/auth/device/code:
+  $ref: "./paths/authentication.yaml#/paths/~1auth~1device~1code"
+/auth/device/info:
+  $ref: "./paths/authentication.yaml#/paths/~1auth~1device~1info"
+/auth/device/status:
+  $ref: "./paths/authentication.yaml#/paths/~1auth~1device~1status"
 /auth/exists:
   $ref: "./paths/authentication.yaml#/paths/~1auth~1exists"
+/auth/password:
+  $ref: "./paths/authentication.yaml#/paths/~1auth~1password"
 /auth/permissions:
   $ref: "./paths/miscellaneous.yaml#/paths/~1auth~1permissions"
 /auth/register:
@@ -156,6 +162,8 @@
   $ref: "./paths/economy.yaml#/paths/~1economy~1store~1shelves"
 /economy/stores:
   $ref: "./paths/economy.yaml#/paths/~1economy~1stores"
+/economy/subscriptions:
+  $ref: "./paths/economy.yaml#/paths/~1economy~1subscriptions"
 "/favorite/group/{favoriteGroupType}/{favoriteGroupName}/{userId}":
   $ref: "./paths/favorites.yaml#/paths/~1favorite~1group~1{favoriteGroupType}~1{favoriteGroupName}~1{userId}"
 /favorite/groups:
@@ -194,6 +202,8 @@
   $ref: "./paths/groups.yaml#/paths/~1groups"
 /groups/roleTemplates:
   $ref: "./paths/groups.yaml#/paths/~1groups~1roleTemplates"
+/groups/strictsearch:
+  $ref: "./paths/groups.yaml#/paths/~1groups~1strictsearch"
 "/groups/{groupId}":
   $ref: "./paths/groups.yaml#/paths/~1groups~1{groupId}"
 "/groups/{groupId}/announcement":
@@ -234,6 +244,8 @@
   $ref: "./paths/groups.yaml#/paths/~1groups~1{groupId}~1members~1{userId}"
 "/groups/{groupId}/members/{userId}/roles/{groupRoleId}":
   $ref: "./paths/groups.yaml#/paths/~1groups~1{groupId}~1members~1{userId}~1roles~1{groupRoleId}"
+"/groups/{groupId}/nameplate/image":
+  $ref: "./paths/groups.yaml#/paths/~1groups~1{groupId}~1nameplate~1image"
 "/groups/{groupId}/permissions":
   $ref: "./paths/groups.yaml#/paths/~1groups~1{groupId}~1permissions"
 "/groups/{groupId}/posts":
@@ -258,14 +270,20 @@
   $ref: "./paths/files.yaml#/paths/~1icon"
 /infoPush:
   $ref: "./paths/miscellaneous.yaml#/paths/~1infoPush"
+/infoPush/{entryId}/content:
+  $ref: "./paths/miscellaneous.yaml#/paths/~1infoPush~1{entryId}~1content"
 /instanceCategories:
   $ref: "./paths/instances.yaml#/paths/~1instanceCategories"
+/instanceOptions:
+  $ref: "./paths/instances.yaml#/paths/~1instanceOptions"
 /instanceVibes:
   $ref: "./paths/instances.yaml#/paths/~1instanceVibes"
 /instances:
   $ref: "./paths/instances.yaml#/paths/~1instances"
 /instances/active:
   $ref: "./paths/instances.yaml#/paths/~1instances~1active"
+/instances/count:
+  $ref: "./paths/instances.yaml#/paths/~1instances~1count"
 /instances/discover:
   $ref: "./paths/instances.yaml#/paths/~1instances~1discover"
 /instances/recent:
@@ -274,6 +292,8 @@
   $ref: "./paths/instances.yaml#/paths/~1instances~1s~1{shortName}"
 "/instances/{worldId}:{instanceId}":
   $ref: "./paths/instances.yaml#/paths/~1instances~1{worldId}:{instanceId}"
+"/instances/{worldId}:{instanceId}/announce":
+  $ref: "./paths/instances.yaml#/paths/~1instances~1{worldId}:{instanceId}~1announce"
 "/instances/{worldId}:{instanceId}/shortName":
   $ref: "./paths/instances.yaml#/paths/~1instances~1{worldId}:{instanceId}~1shortName"
 /inventory:
@@ -286,6 +306,8 @@
   $ref: "./paths/inventory.yaml#/paths/~1inventory~1collections"
 /inventory/drops:
   $ref: "./paths/inventory.yaml#/paths/~1inventory~1drops"
+/inventory/global:
+  $ref: "./paths/inventory.yaml#/paths/~1inventory~1global"
 /inventory/spawn:
   $ref: "./paths/inventory.yaml#/paths/~1inventory~1spawn"
 "/inventory/template/{inventoryTemplateId}":
@@ -360,6 +382,10 @@
   $ref: "./paths/economy.yaml#/paths/~1products"
 "/products/{productId}":
   $ref: "./paths/economy.yaml#/paths/~1products~1{productId}"
+/profile/theme:
+  $ref: "./paths/users.yaml#/paths/~1profile~1theme"
+"/profile/theme/{themeId}":
+  $ref: "./paths/users.yaml#/paths/~1profile~1theme~1{themeId}"
 "/profile/{userId}":
   $ref: "./paths/users.yaml#/paths/~1profile~1{userId}"
 "/profile/{userId}/private":
@@ -378,6 +404,10 @@
   $ref: "./paths/inventory.yaml#/paths/~1reward~1redeem"
 "/sso/{provider}":
   $ref: "./paths/authentication.yaml#/paths/~1sso~1{provider}"
+/steam/transactions:
+  $ref: "./paths/economy.yaml#/paths/~1steam~1transactions"
+"/steam/transactions/{transactionId}":
+  $ref: "./paths/economy.yaml#/paths/~1steam~1transactions~1{transactionId}"
 /subscriptions:
   $ref: "./paths/economy.yaml#/paths/~1subscriptions"
 /tilia/status:
@@ -416,6 +446,8 @@
   $ref: "./paths/inventory.yaml#/paths/~1user~1{userId}~1inventory~1{inventoryItemId}"
 "/user/{userId}/listings":
   $ref: "./paths/economy.yaml#/paths/~1user~1{userId}~1listings"
+"/user/{userId}/moderations":
+  $ref: "./paths/playermoderation.yaml#/paths/~1user~1{userId}~1moderations"
 "/user/{userId}/products":
   $ref: "./paths/economy.yaml#/paths/~1user~1{userId}~1products"
 "/user/{userId}/tilia/kyc":
@@ -506,5 +538,7 @@
   $ref: "./paths/worlds.yaml#/paths/~1worlds~1{worldId}~1platform~1{publishedPlatform}"
 "/worlds/{worldId}/publish":
   $ref: "./paths/worlds.yaml#/paths/~1worlds~1{worldId}~1publish"
+"/worlds/{worldId}/rating":
+  $ref: "./paths/worlds.yaml#/paths/~1worlds~1{worldId}~1rating"
 "/worlds/{worldId}/{instanceId}":
   $ref: "./paths/worlds.yaml#/paths/~1worlds~1{worldId}~1{instanceId}"

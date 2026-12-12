@@ -1,0 +1,8 @@
+title: DynamicContentRowSortOwnership
+type: string
+enum:
+  - any
+  - mine
+  - public
+minLength: 1
+x-incomplete: true

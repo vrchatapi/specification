@@ -1,0 +1,18 @@
+title: InfoPushCommand
+enum:
+  - CannedWorldSearch
+  - OpenAccountUpgrade
+  - OpenAvatarsMenu
+  - OpenHelpArticle
+  - OpenListingDetails
+  - OpenSafetyMenu
+  - OpenURL
+  - OpenVRCPlusMenu
+  - OpenVRChatStore
+  - OpenWorldDetails
+  - OpenWorldsMenu
+  - event
+  - scrollToShelf
+examples:
+  - OpenURL
+minLength: 1

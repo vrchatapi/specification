@@ -1,6 +1,12 @@
 title: FavoritedWorld
 type: object
 properties:
+  aiDisclosure:
+    type: string
+    description: The author's account of how AI was used in the world. Empty when the author gave none.
+    examples:
+      - AI was used to generate some images‚ including the logo‚ and to assist with UdonSharp development and the placement of existing assets․
+    maxLength: 512
   authorId:
     $ref: ./UserID.yaml
   authorName:
@@ -21,7 +27,7 @@ properties:
   disabledPropAbilities:
     type: array
     items:
-      $ref: ./Unknown.yaml
+      type: string
   favoriteGroup:
     type: string
     minLength: 1
@@ -54,6 +60,9 @@ properties:
     examples:
       - none
     minLength: 1
+  major_updated_at:
+    type: string
+    format: date-time
   name:
     type: string
     minLength: 0
@@ -90,6 +99,10 @@ properties:
     $ref: ./ReleaseStatus.yaml
   storeId:
     $ref: ./StoreID.yaml
+  supportedPlatforms:
+    type: array
+    items:
+      $ref: ./Platform.yaml
   tags:
     type: array
     items:

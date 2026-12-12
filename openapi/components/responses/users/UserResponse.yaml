@@ -3,6 +3,6 @@ content:
   application/json:
     schema:
       title: UserResponse
-      oneOf:
-        - $ref: ../../schemas/User.yaml
+      anyOf:
         - $ref: ../../schemas/CurrentUser.yaml
+        - $ref: ../../schemas/User.yaml

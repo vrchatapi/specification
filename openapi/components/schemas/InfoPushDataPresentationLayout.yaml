@@ -1,0 +1,11 @@
+title: InfoPushDataPresentationLayout
+type: string
+enum:
+  - EqualParts_3
+  - EqualParts_4
+  - EqualParts_4_Grid
+  - EqualParts_5
+  - Featured
+  - List
+  - Spotlight_5
+x-incomplete: true

@@ -5,7 +5,7 @@ content:
       400 No Pending Transfer:
         value:
           error:
-            message: No group transfer to cancel.
+            message: No group transfer to cancel․
             status_code: 400
     schema:
       $ref: ../../schemas/Error.yaml

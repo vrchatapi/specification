@@ -1,0 +1,11 @@
+title: DeviceAuthInfo
+type: object
+description: Where and when a device code was created.
+properties:
+  createdAt:
+    type: integer
+  geolocation:
+    $ref: ./DeviceAuthInfoGeolocation.yaml
+required:
+  - createdAt
+  - geolocation

@@ -1,0 +1,15 @@
+title: AvatarPerformance
+type: object
+properties:
+  android:
+    $ref: ./PerformanceRatings.yaml
+  android-sort:
+    type: integer
+  ios:
+    $ref: ./PerformanceRatings.yaml
+  ios-sort:
+    type: integer
+  standalonewindows:
+    $ref: ./PerformanceRatings.yaml
+  standalonewindows-sort:
+    type: integer

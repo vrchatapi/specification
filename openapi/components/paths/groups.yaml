@@ -21,6 +21,8 @@ paths:
       responses:
         "200":
           $ref: ../responses/groups/GroupGalleryFileOrderResponse.yaml
+        "400":
+          $ref: ../responses/RequestValidationError.yaml
         "404":
           $ref: ../responses/ResourceNotFoundError.yaml
   /groups:
@@ -81,6 +83,31 @@ paths:
           $ref: ../responses/groups/GroupRoleTemplatesResponse.yaml
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
+  /groups/strictsearch:
+    get:
+      operationId: searchGroupsStrict
+      summary: Search Groups Strictly
+      description: Returns the groups whose short code matches the query. A query of the form `shortCode.discriminator` matches the one group carrying both.
+      tags:
+        - groups
+      parameters:
+        - name: query
+          description: A group short code, optionally followed by a full stop and a discriminator.
+          required: true
+          in: query
+          schema:
+            type: string
+        - $ref: ../parameters.yaml#/number
+        - $ref: ../parameters.yaml#/offset
+      security:
+        - authCookie: []
+      responses:
+        "200":
+          $ref: ../responses/groups/LimitedGroupListResponse.yaml
+        "400":
+          $ref: ../responses/RequestValidationError.yaml
+        "401":
+          $ref: ../responses/MissingCredentialsError.yaml
   "/groups/{groupId}":
     parameters:
       - $ref: ../parameters.yaml#/groupId
@@ -131,6 +158,8 @@ paths:
           $ref: ../responses/RequestValidationError.yaml
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
+        "403":
+          $ref: ../responses/groups/GroupNotMemberError.yaml
         "404":
           $ref: ../responses/ResourceNotFoundError.yaml
     delete:
@@ -259,6 +288,8 @@ paths:
       responses:
         "200":
           $ref: ../responses/groups/GroupAuditLogListResponse.yaml
+        "400":
+          $ref: ../responses/RequestValidationError.yaml
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
         "403":
@@ -376,6 +407,8 @@ paths:
       responses:
         "200":
           $ref: ../responses/groups/GroupGalleryResponse.yaml
+        "400":
+          $ref: ../responses/RequestValidationError.yaml
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
         "403":
@@ -476,6 +509,8 @@ paths:
       responses:
         "200":
           $ref: ../responses/groups/GroupGalleryImageResponse.yaml
+        "400":
+          $ref: ../responses/RequestValidationError.yaml
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
         "403":
@@ -842,6 +877,62 @@ paths:
           $ref: ../responses/groups/GroupNotMemberError.yaml
         "404":
           $ref: ../responses/ResourceNotFoundError.yaml
+  "/groups/{groupId}/nameplate/image":
+    parameters:
+      - $ref: ../parameters.yaml#/groupId
+    get:
+      operationId: getGroupNameplateImage
+      summary: Get Group Nameplate Image
+      description: Returns the group's nameplate image and its anchor.
+      tags:
+        - groups
+      security:
+        - authCookie: []
+      responses:
+        "200":
+          $ref: ../responses/groups/GroupNameplateResponse.yaml
+        "401":
+          $ref: ../responses/MissingCredentialsError.yaml
+        "403":
+          $ref: ../responses/groups/GroupNotMemberError.yaml
+    post:
+      operationId: uploadGroupNameplateImage
+      summary: Upload Group Nameplate Image
+      description: Sets the group's nameplate image and its anchor.
+      tags:
+        - groups
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: ../requests/UploadGroupNameplateImageRequest.yaml
+      security:
+        - authCookie: []
+      responses:
+        "200":
+          $ref: ../responses/groups/GroupNameplateResponse.yaml
+        "400":
+          $ref: ../responses/RequestValidationError.yaml
+        "401":
+          $ref: ../responses/MissingCredentialsError.yaml
+        "403":
+          $ref: ../responses/groups/GroupNotMemberError.yaml
+    delete:
+      operationId: deleteGroupNameplateImage
+      summary: Delete Group Nameplate Image
+      description: Removes the group's nameplate image and resets its anchor to `centered`. A group without one answers the same.
+      tags:
+        - groups
+      security:
+        - authCookie: []
+      responses:
+        "200":
+          $ref: ../responses/groups/GroupNameplateResponse.yaml
+        "401":
+          $ref: ../responses/MissingCredentialsError.yaml
+        "403":
+          $ref: ../responses/groups/GroupNotMemberError.yaml
   "/groups/{groupId}/permissions":
     parameters:
       - $ref: ../parameters.yaml#/groupId
@@ -972,13 +1063,7 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              properties:
-                isRepresenting:
-                  type: boolean
-                  description: Whether the user is representing the group.
-              required:
-                - isRepresenting
+              $ref: ../requests/UpdateGroupRepresentationRequest.yaml
       security:
         - authCookie: []
       responses:

@@ -1,0 +1,4 @@
+title: GroupNameplateAnchor
+enum:
+  - anchored
+  - centered

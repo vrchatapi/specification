@@ -18,7 +18,7 @@ properties:
   disabledPropAbilities:
     type: array
     items:
-      $ref: ./Unknown.yaml
+      type: string
   favorites:
     type: integer
     default: 0
@@ -43,6 +43,9 @@ properties:
     examples:
       - none
     minLength: 1
+  major_updated_at:
+    type: string
+    format: date-time
   name:
     type: string
     minLength: 1
@@ -81,6 +84,10 @@ properties:
     $ref: ./ReleaseStatus.yaml
   storeId:
     $ref: ./StoreID.yaml
+  supportedPlatforms:
+    type: array
+    items:
+      $ref: ./Platform.yaml
   tags:
     type: array
     items:
@@ -116,12 +123,14 @@ required:
   - id
   - imageUrl
   - labsPublicationDate
+  - major_updated_at
   - name
   - occupants
   - organization
   - popularity
   - publicationDate
   - releaseStatus
+  - supportedPlatforms
   - tags
   - thumbnailImageUrl
   - unityPackages

@@ -1,0 +1,6 @@
+title: DynamicContentRowScope
+type: string
+enum:
+  - all
+  - upcoming
+x-incomplete: true

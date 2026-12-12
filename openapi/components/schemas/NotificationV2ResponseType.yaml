@@ -1,14 +1,10 @@
 title: NotificationV2ResponseType
 type: string
-examples:
-  - >
-    Accept:
-      value: accept
-    Boop:
-      value: boop
-    Decline:
-      value: decline
-    Delete:
-      value: delete
-    Unsubscribe:
-      value: unsubscribe
+enum:
+  - accept
+  - block
+  - boop
+  - decline
+  - delete
+  - unsubscribe
+x-incomplete: true
