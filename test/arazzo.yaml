@@ -13453,7 +13453,7 @@ workflows:
           - condition: $statusCode == 200
 
   - workflowId: get-jams-states
-    summary: getJams filters by every jam state
+    summary: getJams filters by a single state
     parameters:
       - reference: $components.parameters.userAgent
     x-security:
@@ -13467,10 +13467,6 @@ workflows:
           - name: states
             in: query
             value:
-              - announced
-              - submissions_open
-              - submissions_closed
-              - winners_selected
               - closed
         successCriteria:
           - condition: $statusCode == 200
