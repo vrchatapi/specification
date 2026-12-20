@@ -5448,6 +5448,46 @@ workflows:
         successCriteria:
           - condition: $statusCode == 200
 
+  - workflowId: get-files-avatar-gallery
+    summary: getFiles lists an avatar's gallery
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: get-files
+        operationId: $sourceDescriptions.default.getFiles
+        parameters:
+          - name: tag
+            in: query
+            value: avatargallery
+          - name: galleryId
+            in: query
+            value: avtr_c38a1615-5bf5-42b4-84eb-a8b6c37cbd11
+        successCriteria:
+          - condition: $statusCode == 200
+
+  - workflowId: get-files-avatar-gallery-without-gallery
+    summary: getFiles refuses an avatar gallery listing without galleryId
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: get-files
+        operationId: $sourceDescriptions.default.getFiles
+        parameters:
+          - name: tag
+            in: query
+            value: avatargallery
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == '400 You must provide a galleryId for avatargallery images'
+
   - workflowId: get-content-agreement-status-unauthenticated
     summary: getContentAgreementStatus refuses an anonymous caller
     parameters:

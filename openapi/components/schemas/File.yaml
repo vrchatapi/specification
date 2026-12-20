@@ -2,7 +2,9 @@ title: File
 type: object
 properties:
   animationStyle:
-    $ref: ./ImageAnimationStyle.yaml
+    anyOf:
+      - $ref: ./ImageAnimationStyle.yaml
+      - type: "null"
   extension:
     type: string
     examples:
@@ -35,6 +37,8 @@ properties:
     examples:
       - Example File
     minLength: 0
+  order:
+    type: integer
   ownerId:
     $ref: ./UserID.yaml
   tags:
