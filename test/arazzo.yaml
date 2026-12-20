@@ -13466,6 +13466,24 @@ workflows:
         successCriteria:
           - condition: $statusCode == 200
 
+  - workflowId: get-assigned-permissions-condensed
+    summary: Assigned permissions, keyed by name
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: assigned-permissions-condensed
+        operationId: $sourceDescriptions.default.getAssignedPermissions
+        parameters:
+          - name: condensed
+            in: query
+            value: true
+        successCriteria:
+          - condition: $statusCode == 200
+
   - workflowId: get-assigned-permissions-unauthenticated
     summary: getAssignedPermissions refuses an anonymous caller
     parameters:

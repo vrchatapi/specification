@@ -9,14 +9,20 @@ paths:
     get:
       operationId: getAssignedPermissions
       summary: Get Assigned Permissions
-      description: Returns a list of all permissions currently granted by the user. Permissions are assigned e.g. by subscribing to VRC+.
+      description: Returns the permissions granted to the current user.
       tags:
         - miscellaneous
+      parameters:
+        - name: condensed
+          description: Return an object keyed by permission name instead of a list.
+          in: query
+          schema:
+            type: boolean
       security:
         - authCookie: []
       responses:
         "200":
-          $ref: ../responses/permissions/PermissionListResponse.yaml
+          $ref: ../responses/permissions/AssignedPermissionsResponse.yaml
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
   "/beta/{betaName}":
