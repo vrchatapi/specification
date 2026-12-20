@@ -1,0 +1,56 @@
+title: UnavailableAvatar
+type: object
+description: An avatar that is no longer available.
+properties:
+  assetUrl:
+    type: string
+    maxLength: 0
+  authorId:
+    $ref: ./UserID.yaml
+  authorName:
+    type: string
+    examples:
+      - Unknown Author
+  description:
+    type: string
+  featured:
+    type: boolean
+  id:
+    $ref: ./AvatarID.yaml
+  imageUrl:
+    type: string
+    maxLength: 0
+  name:
+    type: string
+    examples:
+      - ???
+  releaseStatus:
+    $ref: ./ReleaseStatus.yaml
+  thumbnailImageUrl:
+    type: string
+    examples:
+      - https://assets.vrchat.com/default/unavailable-avatar.png
+  unityPackageUrl:
+    type: string
+    maxLength: 0
+  unityPackageUrlObject:
+    $ref: ./AvatarUnityPackageURLObject.yaml
+  unityPackages:
+    type: string
+  version:
+    type: integer
+required:
+  - assetUrl
+  - authorId
+  - authorName
+  - description
+  - featured
+  - id
+  - imageUrl
+  - name
+  - releaseStatus
+  - thumbnailImageUrl
+  - unityPackageUrl
+  - unityPackageUrlObject
+  - unityPackages
+  - version

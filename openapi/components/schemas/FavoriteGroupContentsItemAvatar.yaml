@@ -2,7 +2,7 @@ title: FavoriteGroupContentsItemAvatar
 type: object
 properties:
   avatar:
-    $ref: ./Avatar.yaml
+    $ref: ./FavoriteGroupAvatar.yaml
   type:
     const: avatar
 required:
