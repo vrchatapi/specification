@@ -1,0 +1,13 @@
+title: InstanceFriendOccupant
+type: object
+properties:
+  displayName:
+    type: string
+  iconUrl:
+    type: string
+  id:
+    $ref: ./UserID.yaml
+required:
+  - displayName
+  - iconUrl
+  - id
