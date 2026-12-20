@@ -10808,7 +10808,29 @@ workflows:
       - schemeName: authCookie
         values:
           apiKey: $workflows.session.outputs.sessionToken
+    failureActions:
+      - name: cleanup
+        type: goto
+        stepId: close-instance
     steps:
+      - stepId: create-instance
+        operationId: $sourceDescriptions.default.createInstance
+        requestBody:
+          contentType: application/json
+          payload:
+            worldId: wrld_4cf554b4-430c-4f8f-b53e-1f294eed230b
+            type: private
+            region: use
+            ownerId: $workflows.session.outputs.userId
+        successCriteria:
+          - condition: $statusCode == 200
+        onFailure:
+          - name: stop
+            type: end
+
+        outputs:
+          instanceId: $response.body#/instanceId
+
       - stepId: announce
         operationId: $sourceDescriptions.default.createInstanceAnnouncement
         parameters:
@@ -10817,7 +10839,7 @@ workflows:
             value: wrld_4cf554b4-430c-4f8f-b53e-1f294eed230b
           - name: instanceId
             in: path
-            value: "1"
+            value: $steps.create-instance.outputs.instanceId
         requestBody:
           contentType: application/json
           payload:
@@ -10826,6 +10848,21 @@ workflows:
         successCriteria:
           - condition: $statusCode == 403
           - condition: $response.body#/error/message == 'Announcements can only be sent to group instances․'
+
+      - stepId: close-instance
+        operationId: $sourceDescriptions.default.closeInstance
+        parameters:
+          - name: worldId
+            in: path
+            value: wrld_4cf554b4-430c-4f8f-b53e-1f294eed230b
+          - name: instanceId
+            in: path
+            value: $steps.create-instance.outputs.instanceId
+        successCriteria:
+          - condition: $statusCode == 200
+        onFailure:
+          - name: stop
+            type: end
 
   - workflowId: create-instance-announcement-invalid-body
     summary: createInstanceAnnouncement refuses a request without its required fields
