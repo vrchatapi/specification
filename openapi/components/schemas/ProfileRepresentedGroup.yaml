@@ -16,6 +16,6 @@ properties:
   nameplateAnchor:
     $ref: ./GroupNameplateAnchor.yaml
   nameplateUrl:
-    anyOf:
-      - $ref: ./Unknown.yaml
-      - type: "null"
+    type:
+      - string
+      - "null"
