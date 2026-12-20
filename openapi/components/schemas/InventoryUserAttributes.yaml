@@ -1,9 +1,15 @@
 title: InventoryUserAttributes
 type: object
 properties:
+  companionOffset:
+    type: string
+    examples:
+      - 0.35,1.35,0.55
+  primary:
+    $ref: ./ColorWithHash.yaml
   primaryColor:
-    type: string
+    $ref: ./ColorWithHash.yaml
   secondaryColor:
-    type: string
+    $ref: ./ColorWithHash.yaml
   trailColor:
-    type: string
+    $ref: ./ColorWithHash.yaml

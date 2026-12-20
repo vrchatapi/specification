@@ -5,7 +5,7 @@ properties:
     type: string
   attribution:
     anyOf:
-      - $ref: ./Unknown.yaml
+      - $ref: ./GlobalInventoryItemAttribution.yaml
       - type: "null"
   collections:
     type: array
@@ -53,6 +53,11 @@ properties:
     type: string
   last_equipped:
     $ref: ./InventoryItemLastEquipped.yaml
+  last_equipped_at:
+    type:
+      - string
+      - "null"
+    format: date-time
   metadata:
     $ref: ./InventoryMetadata.yaml
   name:

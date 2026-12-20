@@ -1,0 +1,6 @@
+title: ColorWithHash
+type: string
+description: "Six hexadecimal digits after a `#`."
+examples:
+  - "#68BAFF"
+pattern: "^#[0-9A-Fa-f]{6}$"
