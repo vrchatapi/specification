@@ -129,13 +129,6 @@ calendarDiscoveryMinimumRemainingMinutes:
     type: integer
     examples:
       - 10
-calendarDiscoveryNextCursor:
-  name: nextCursor
-  description: Cursor returned from previous calendar discovery queries (see nextCursor property of the schema CalendarEventDiscovery).
-  required: false
-  in: query
-  schema:
-    type: string
 calendarDiscoveryNonFeatured:
   name: nonFeaturedResults
   description: Filter for calendar event discovery.
@@ -195,6 +188,13 @@ calendarId:
   in: path
   schema:
     $ref: ./schemas/CalendarID.yaml
+calendarNextCursor:
+  name: nextCursor
+  description: The `nextCursor` from the previous page.
+  required: false
+  in: query
+  schema:
+    type: string
 calendarSearchTerm:
   name: searchTerm
   description: Search term for calendar events.

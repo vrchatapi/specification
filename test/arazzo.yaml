@@ -2936,6 +2936,44 @@ workflows:
         successCriteria:
           - condition: $statusCode == 401
 
+  - workflowId: get-group-calendar-events-next-page
+    summary: getGroupCalendarEvents reads the page after a nextCursor
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: first-page
+        operationId: $sourceDescriptions.default.getGroupCalendarEvents
+        parameters:
+          - name: groupId
+            in: path
+            value: grp_2bf03682-4edf-42d0-bf65-fe92e8bd9bb9
+          - name: n
+            in: query
+            value: 1
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/hasNext == true
+        outputs:
+          nextCursor: $response.body#/nextCursor
+      - stepId: next-page
+        operationId: $sourceDescriptions.default.getGroupCalendarEvents
+        parameters:
+          - name: groupId
+            in: path
+            value: grp_2bf03682-4edf-42d0-bf65-fe92e8bd9bb9
+          - name: n
+            in: query
+            value: 1
+          - name: nextCursor
+            in: query
+            value: $steps.first-page.outputs.nextCursor
+        successCriteria:
+          - condition: $statusCode == 200
+
   - workflowId: get-group-calendar-events-unauthenticated
     summary: getGroupCalendarEvents refuses an anonymous caller
     parameters:
