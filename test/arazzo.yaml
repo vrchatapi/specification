@@ -13530,6 +13530,133 @@ workflows:
         successCriteria:
           - condition: $statusCode == 401
 
+  - workflowId: get-licenses
+    summary: Licenses the current user holds
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: get-licenses
+        operationId: $sourceDescriptions.default.getLicenses
+        parameters:
+          - name: licenseHolderId
+            in: query
+            value: $workflows.session.outputs.userId
+        successCriteria:
+          - condition: $statusCode == 200
+
+  - workflowId: get-licenses-query-parameters
+    summary: getLicenses with every fillable query parameter
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: get-licenses
+        operationId: $sourceDescriptions.default.getLicenses
+        parameters:
+          - name: licenseHolder
+            in: query
+            value: me
+          - name: forType
+            in: query
+            value: avatar
+          - name: forAction
+            in: query
+            value: wear
+          - name: isActive
+            in: query
+            value: true
+          - name: n
+            in: query
+            value: 1
+          - name: offset
+            in: query
+            value: 0
+        successCriteria:
+          - condition: $statusCode == 200
+
+  - workflowId: get-licenses-without-filter
+    summary: getLicenses refuses a query that names no owner, holder or subject
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: get-licenses
+        operationId: $sourceDescriptions.default.getLicenses
+        parameters:
+          - name: n
+            in: query
+            value: 1
+        successCriteria:
+          - condition: $statusCode == 403
+
+  - workflowId: get-licenses-invalid-for-type
+    summary: getLicenses lists the forType values it accepts
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: get-licenses
+        operationId: $sourceDescriptions.default.getLicenses
+        parameters:
+          - name: licenseHolder
+            in: query
+            value: me
+          - name: forType
+            in: query
+            value: x
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == 'forType must be one of ［＂licenseGroup＂‚＂permission＂‚＂avatar＂‚＂role＂‚＂product＂‚＂item＂］‚ not ＂x＂'
+
+  - workflowId: get-licenses-invalid-for-action
+    summary: getLicenses lists the forAction values it accepts
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: get-licenses
+        operationId: $sourceDescriptions.default.getLicenses
+        parameters:
+          - name: licenseHolder
+            in: query
+            value: me
+          - name: forAction
+            in: query
+            value: x
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == 'forAction must be one of ［＂wear＂‚＂have＂‚＂interest＂］‚ not ＂x＂'
+
+  - workflowId: get-licenses-unauthenticated
+    summary: getLicenses refuses an anonymous caller
+    parameters:
+      - reference: $components.parameters.userAgent
+    steps:
+      - stepId: get-licenses
+        operationId: $sourceDescriptions.default.getLicenses
+        parameters:
+          - name: licenseHolder
+            in: query
+            value: me
+        successCriteria:
+          - condition: $statusCode == 401
+
   - workflowId: get-assigned-permissions
     summary: Assigned permissions
     parameters:

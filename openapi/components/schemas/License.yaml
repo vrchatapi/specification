@@ -5,7 +5,7 @@ properties:
     $ref: ./LicenseAction.yaml
   forId:
     type: string
-    description: "Either a AvatarID, LicenseGroupID, PermissionID or ProductID. This depends on the `forType` field."
+    description: The ID of what the license is for, of the type given by `forType`.
     minLength: 1
   forName:
     type: string

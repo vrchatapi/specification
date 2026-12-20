@@ -12,9 +12,9 @@ properties:
   itemType:
     $ref: ./InventoryItemType.yaml
   licenseId:
-    type:
-      - string
-      - "null"
+    anyOf:
+      - $ref: ./LicenseID.yaml
+      - type: "null"
   productType:
     $ref: ./ProductType.yaml
 required:

@@ -340,6 +340,8 @@
   $ref: "./paths/miscellaneous.yaml#/paths/~1js~1app.js"
 "/licenseGroups/{licenseGroupId}":
   $ref: "./paths/economy.yaml#/paths/~1licenseGroups~1{licenseGroupId}"
+/licenses:
+  $ref: "./paths/economy.yaml#/paths/~1licenses"
 /listing:
   $ref: "./paths/economy.yaml#/paths/~1listing"
 "/listing/{productId}":

@@ -90,6 +90,59 @@ paths:
           $ref: ../responses/economy/LicenseListResponse.yaml
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
+  /licenses:
+    get:
+      operationId: getLicenses
+      summary: Get Licenses
+      description: Returns licenses by owner, holder, or what they are for.
+      tags:
+        - economy
+      parameters:
+        - name: forAction
+          in: query
+          schema:
+            $ref: ../schemas/LicenseAction.yaml
+        - name: forId
+          description: The ID of what the license is for, of the type given by `forType`.
+          in: query
+          schema:
+            type: string
+        - name: forType
+          in: query
+          schema:
+            $ref: ../schemas/LicenseType.yaml
+        - name: isActive
+          in: query
+          schema:
+            type: boolean
+        - name: licenseHolder
+          description: Set to `me` to list the current user's licenses.
+          in: query
+          schema:
+            type: string
+            examples:
+              - me
+        - name: licenseHolderId
+          in: query
+          schema:
+            $ref: ../schemas/UserID.yaml
+        - name: ownerId
+          in: query
+          schema:
+            $ref: ../schemas/UserID.yaml
+        - $ref: ../parameters.yaml#/number
+        - $ref: ../parameters.yaml#/offset
+      security:
+        - authCookie: []
+      responses:
+        "200":
+          $ref: ../responses/economy/HeldLicenseListResponse.yaml
+        "400":
+          $ref: ../responses/RequestValidationError.yaml
+        "401":
+          $ref: ../responses/MissingCredentialsError.yaml
+        "403":
+          $ref: ../responses/economy/LicenseFilterRequiredError.yaml
   /economy/metrics/earnings:
     parameters:
       - $ref: ../parameters.yaml#/metricDateStart

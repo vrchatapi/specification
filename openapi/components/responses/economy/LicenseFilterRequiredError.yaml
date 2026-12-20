@@ -1,0 +1,8 @@
+description: Error response when the query names none of `ownerId`, `licenseHolderId`, `licenseHolder` or `forId`.
+content:
+  text/plain:
+    schema:
+      type: string
+    examples:
+      Missing Filter:
+        value: You must provide ownerId, licenseHolderId, or forId
