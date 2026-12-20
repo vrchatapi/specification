@@ -15,12 +15,7 @@ properties:
     type: string
     minLength: 1
   state:
-    type: string
-    description: |-
-      One of:
-      - submissions_open
-      - closed
-    minLength: 1
+    $ref: ./JamState.yaml
   stateChangeDates:
     $ref: ./JamStateChangeDates.yaml
   submissionContentGateDate:

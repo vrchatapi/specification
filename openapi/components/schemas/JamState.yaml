@@ -1,0 +1,7 @@
+title: JamState
+enum:
+  - announced
+  - closed
+  - submissions_closed
+  - submissions_open
+  - winners_selected

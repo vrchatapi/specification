@@ -13284,6 +13284,50 @@ workflows:
         operationId: $sourceDescriptions.default.getJams
         successCriteria:
           - condition: $statusCode == 200
+
+  - workflowId: get-jams-states
+    summary: getJams filters by every jam state
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: jams
+        operationId: $sourceDescriptions.default.getJams
+        parameters:
+          - name: states
+            in: query
+            value:
+              - announced
+              - submissions_open
+              - submissions_closed
+              - winners_selected
+              - closed
+        successCriteria:
+          - condition: $statusCode == 200
+
+  - workflowId: get-jams-invalid-states
+    summary: getJams names the jam states it accepts
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: jams
+        operationId: $sourceDescriptions.default.getJams
+        parameters:
+          - name: states
+            in: query
+            value:
+              - x
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == 'states array entry errors˸ ［ states entry must be one of ［＂announced＂‚＂submissions_open＂‚＂submissions_closed＂‚＂winners_selected＂‚＂closed＂］‚ not ＂x＂ ］'
+
   - workflowId: get-jams-unauthenticated
     summary: getJams refuses an anonymous caller
     parameters:
