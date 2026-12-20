@@ -4,6 +4,8 @@ properties:
   displayName:
     type: string
     minLength: 1
+  overrideCooldown:
+    type: boolean
   reverted:
     type: boolean
   updated_at:
@@ -11,5 +13,6 @@ properties:
     format: date-time
 required:
   - displayName
+  - overrideCooldown
   - reverted
   - updated_at
