@@ -1508,6 +1508,49 @@ workflows:
         successCriteria:
           - condition: $statusCode == 404
 
+  - workflowId: get-avatar-query-parameters
+    summary: getAvatar with every fillable query parameter
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: get-avatar
+        operationId: $sourceDescriptions.default.getAvatar
+        parameters:
+          - name: avatarId
+            in: path
+            value: avtr_c38a1615-5bf5-42b4-84eb-a8b6c37cbd11
+          - name: getListingData
+            in: query
+            value: true
+        successCriteria:
+          - condition: $statusCode == 200
+
+  - workflowId: get-avatar-invalid-get-listing-data
+    summary: getAvatar refuses a getListingData that is not a boolean
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: get-avatar
+        operationId: $sourceDescriptions.default.getAvatar
+        parameters:
+          - name: avatarId
+            in: path
+            value: avtr_c38a1615-5bf5-42b4-84eb-a8b6c37cbd11
+          - name: getListingData
+            in: query
+            value: x
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == "getListingData must be a boolean˸ 'x'"
+
   - workflowId: get-avatar-unauthenticated
     summary: getAvatar refuses an anonymous caller
     parameters:
