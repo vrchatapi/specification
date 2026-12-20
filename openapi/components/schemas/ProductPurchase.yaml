@@ -61,6 +61,9 @@ properties:
     $ref: ./ProductPurchaseID.yaml
   purchaseLatest:
     type: boolean
+  purchaseOriginalEndDate:
+    type: string
+    format: date-time
   purchasePrice:
     type: integer
   purchaseQuantity:
@@ -86,14 +89,68 @@ properties:
     $ref: ./UserID.yaml
   recurrable:
     type: boolean
+  refundLedgerTransactionId:
+    type: integer
+  refundReason:
+    type: string
+  refundReasonType:
+    type: string
+  refundStatus:
+    type: string
+  refundTokens:
+    type: integer
+  refundType:
+    type: string
   refundable:
     type: boolean
+  refunded:
+    type: boolean
+  refundedBy:
+    $ref: ./UserID.yaml
+  refundedOn:
+    type: string
+    format: date-time
+  refundedStacks:
+    type: array
+    items:
+      type: string
   sellerDisplayName:
     type: string
   sellerId:
     $ref: ./UserID.yaml
+  stackDuration:
+    type: integer
+  stackDurationType:
+    type: string
+  stackPrice:
+    type: integer
+  stackQuantity:
+    type: integer
+  stackQuantityConsumed:
+    type: integer
+  stackQuantityConsumedAtPurchase:
+    type: integer
+  stackQuantityUnconsumed:
+    type: integer
+  stackQuantityUnconsumedAtPurchase:
+    type: integer
+  stackQuantityVoided:
+    type: integer
   stackable:
     type: boolean
+  voided:
+    type: boolean
+  voidedBy:
+    $ref: ./UserID.yaml
+  voidedCompletely:
+    type: boolean
+  voidedOn:
+    type: string
+    format: date-time
+  voidedStacks:
+    type: array
+    items:
+      type: string
   willRecur:
     type: boolean
 required:
@@ -107,7 +164,6 @@ required:
   - listingDisplayName
   - listingId
   - listingImageId
-  - listingSubtitle
   - listingType
   - products
   - purchaseActive
@@ -120,7 +176,6 @@ required:
   - purchasePrice
   - purchaseQuantity
   - purchaseStartDate
-  - purchaseToken
   - purchaseType
   - purchaseUnitPrice
   - receiverDisplayName

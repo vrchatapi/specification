@@ -1,6 +1,12 @@
 title: ProductPurchaseContext
 type: object
 properties:
+  groupIcon:
+    $ref: ./FileID.yaml
+  groupId:
+    $ref: ./GroupID.yaml
+  groupName:
+    type: string
   locationType:
     type: string
     examples:

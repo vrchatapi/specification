@@ -9,6 +9,8 @@ properties:
     anyOf:
       - $ref: ./FileID.yaml
       - type: "null"
+  itemType:
+    $ref: ./InventoryItemType.yaml
   licenseId:
     type:
       - string
