@@ -228,6 +228,10 @@ paths:
           in: query
           schema:
             $ref: ../schemas/UserSearchCustomFields.yaml
+        - name: fuzzy
+          in: query
+          schema:
+            type: boolean
         - $ref: ../parameters.yaml#/number
         - $ref: ../parameters.yaml#/offset
         - $ref: ../parameters.yaml#/isInternalVariant

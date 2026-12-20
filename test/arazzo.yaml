@@ -18645,6 +18645,9 @@ workflows:
           - name: customFields
             in: query
             value: displayName
+          - name: fuzzy
+            in: query
+            value: false
           - name: isInternalVariant
             in: query
             value: false
