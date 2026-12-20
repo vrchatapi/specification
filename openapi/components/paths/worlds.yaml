@@ -150,7 +150,7 @@ paths:
         - authCookie: []
       responses:
         "200":
-          $ref: ../responses/worlds/LimitedWorldListResponse.yaml
+          $ref: ../responses/worlds/WorldListResponse.yaml
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
         "403":
