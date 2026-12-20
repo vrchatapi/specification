@@ -52,6 +52,8 @@ properties:
   imageUrl:
     type: string
     minLength: 1
+  instanceNames:
+    $ref: ./WorldInstanceNames.yaml
   instances:
     type: array
     description: Will always be an empty list when unauthenticated.
