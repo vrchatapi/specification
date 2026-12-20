@@ -18784,6 +18784,89 @@ workflows:
         successCriteria:
           - condition: $statusCode == 401
 
+  - workflowId: get-world-feedback-not-owned
+    summary: getWorldFeedback refuses a world the caller does not own
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: get-world-feedback
+        operationId: $sourceDescriptions.default.getWorldFeedback
+        parameters:
+          - name: worldId
+            in: path
+            value: wrld_4cf554b4-430c-4f8f-b53e-1f294eed230b
+          - name: versionId
+            in: path
+            value: 1
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == 'you can only see feedback reports for your own worlds'
+
+  - workflowId: get-world-feedback-nonexistent
+    summary: getWorldFeedback answers a world that does not exist as one the caller does not own
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: get-world-feedback
+        operationId: $sourceDescriptions.default.getWorldFeedback
+        parameters:
+          - name: worldId
+            in: path
+            value: wrld_00000000-0000-0000-0000-000000000000
+          - name: versionId
+            in: path
+            value: 1
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == 'you can only see feedback reports for your own worlds'
+
+  - workflowId: get-world-feedback-malformed-world
+    summary: getWorldFeedback cannot find a malformed world ID
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: get-world-feedback
+        operationId: $sourceDescriptions.default.getWorldFeedback
+        parameters:
+          - name: worldId
+            in: path
+            value: x
+          - name: versionId
+            in: path
+            value: 1
+        successCriteria:
+          - condition: $statusCode == 404
+          - condition: $response.body#/error/message == 'World x not found'
+
+  - workflowId: get-world-feedback-unauthenticated
+    summary: getWorldFeedback refuses an anonymous caller
+    parameters:
+      - reference: $components.parameters.userAgent
+    steps:
+      - stepId: get-world-feedback
+        operationId: $sourceDescriptions.default.getWorldFeedback
+        parameters:
+          - name: worldId
+            in: path
+            value: wrld_4cf554b4-430c-4f8f-b53e-1f294eed230b
+          - name: versionId
+            in: path
+            value: 1
+        successCriteria:
+          - condition: $statusCode == 401
+
   - workflowId: create-world-ai-disclosure-too-long
     summary: createWorld refuses an aiDisclosure longer than 512 characters
     parameters:

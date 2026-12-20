@@ -544,3 +544,5 @@
   $ref: "./paths/worlds.yaml#/paths/~1worlds~1{worldId}~1rating"
 "/worlds/{worldId}/{instanceId}":
   $ref: "./paths/worlds.yaml#/paths/~1worlds~1{worldId}~1{instanceId}"
+"/worlds/{worldId}/{versionId}/feedback":
+  $ref: "./paths/worlds.yaml#/paths/~1worlds~1{worldId}~1{versionId}~1feedback"

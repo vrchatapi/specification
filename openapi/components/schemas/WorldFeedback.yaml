@@ -1,0 +1,15 @@
+title: WorldFeedback
+type: object
+properties:
+  reportCount:
+    type: integer
+  reportReasons:
+    type: array
+    items:
+      $ref: ./Unknown.yaml
+  reportScore:
+    type: number
+required:
+  - reportCount
+  - reportReasons
+  - reportScore

@@ -423,6 +423,27 @@ paths:
           $ref: ../responses/instances/InstanceResponse.yaml
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
+  "/worlds/{worldId}/{versionId}/feedback":
+    parameters:
+      - $ref: ../parameters.yaml#/worldId
+      - $ref: ../parameters.yaml#/versionId
+    get:
+      operationId: getWorldFeedback
+      summary: Get World Feedback
+      description: Returns the report totals for a version of a world the caller owns.
+      tags:
+        - worlds
+      security:
+        - authCookie: []
+      responses:
+        "200":
+          $ref: ../responses/worlds/WorldFeedbackResponse.yaml
+        "400":
+          $ref: ../responses/worlds/WorldFeedbackNotOwnedError.yaml
+        "401":
+          $ref: ../responses/MissingCredentialsError.yaml
+        "404":
+          $ref: ../responses/ResourceNotFoundError.yaml
 components:
   securitySchemes:
     $ref: ../securitySchemes.yaml

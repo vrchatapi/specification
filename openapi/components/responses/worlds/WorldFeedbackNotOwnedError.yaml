@@ -1,0 +1,11 @@
+description: Error response when the world does not exist or the caller does not own it.
+content:
+  application/json:
+    examples:
+      Not Owned:
+        value:
+          error:
+            message: you can only see feedback reports for your own worlds
+            status_code: 400
+    schema:
+      $ref: ../../schemas/Error.yaml
