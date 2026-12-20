@@ -3715,6 +3715,52 @@ workflows:
         successCriteria:
           - condition: $statusCode == 401
 
+  - workflowId: get-product-listing-query-parameters
+    summary: getProductListing with every fillable query parameter
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: get-product-listing
+        operationId: $sourceDescriptions.default.getProductListing
+        parameters:
+          - name: productId
+            in: path
+            value: prod_c9d1cf9b-e3be-4bed-8386-49f0a8d32910
+          - name: hydrateProducts
+            in: query
+            value: true
+          - name: hydrateStores
+            in: query
+            value: true
+        successCriteria:
+          - condition: $statusCode == 200
+
+  - workflowId: get-product-listing-invalid-hydrate-products
+    summary: getProductListing refuses a hydrateProducts that is not a boolean
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: get-product-listing
+        operationId: $sourceDescriptions.default.getProductListing
+        parameters:
+          - name: productId
+            in: path
+            value: prod_c9d1cf9b-e3be-4bed-8386-49f0a8d32910
+          - name: hydrateProducts
+            in: query
+            value: x
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == "hydrateProducts must be a boolean˸ 'x'"
+
   - workflowId: get-product-listing-unauthenticated
     summary: getProductListing refuses an anonymous caller
     parameters:

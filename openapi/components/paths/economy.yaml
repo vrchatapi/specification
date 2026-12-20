@@ -417,11 +417,19 @@ paths:
       description: Gets a product listing
       tags:
         - economy
+      parameters:
+        - $ref: ../parameters.yaml#/hydrateProducts
+        - name: hydrateStores
+          in: query
+          schema:
+            type: boolean
       security:
         - authCookie: []
       responses:
         "200":
           $ref: ../responses/economy/ProductListingResponse.yaml
+        "400":
+          $ref: ../responses/RequestValidationError.yaml
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
     put:

@@ -433,7 +433,7 @@ hydrateListings:
     type: boolean
 hydrateProducts:
   name: hydrateProducts
-  description: Products fields will be populated.
+  description: Include each listing's products in its `hydratedProducts`.
   required: false
   in: query
   schema:
