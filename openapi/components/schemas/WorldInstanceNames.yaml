@@ -1,0 +1,7 @@
+title: WorldInstanceNames
+type: object
+description: The display name of each instance, keyed by instance ID.
+propertyNames:
+  $ref: ./InstanceID.yaml
+additionalProperties:
+  type: string

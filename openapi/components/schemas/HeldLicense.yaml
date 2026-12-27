@@ -1,0 +1,57 @@
+title: HeldLicense
+type: object
+description: A license with its holder, owner and product.
+properties:
+  created:
+    type: string
+    format: date-time
+  id:
+    $ref: ./LicenseID.yaml
+  isActive:
+    type: boolean
+  isCurrent:
+    type: boolean
+  licenseHolderDisplayName:
+    type: string
+  licenseHolderId:
+    $ref: ./UserID.yaml
+  licenseHolderType:
+    type: string
+    examples:
+      - user
+  notes:
+    type: array
+    items:
+      $ref: ./Unknown.yaml
+  ownerDisplayName:
+    type: string
+  ownerId:
+    $ref: ./UserID.yaml
+  productId:
+    $ref: ./ProductID.yaml
+  productType:
+    $ref: ./ProductType.yaml
+  tags:
+    type: array
+    items:
+      $ref: ./Tag.yaml
+  untilDate:
+    type: string
+    format: date-time
+required:
+  - created
+  - id
+  - isActive
+  - isCurrent
+  - licenseHolderDisplayName
+  - licenseHolderId
+  - licenseHolderType
+  - notes
+  - ownerDisplayName
+  - ownerId
+  - productId
+  - productType
+  - tags
+  - untilDate
+allOf:
+  - $ref: ./License.yaml

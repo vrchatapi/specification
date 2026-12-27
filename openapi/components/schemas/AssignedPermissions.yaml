@@ -1,0 +1,6 @@
+title: AssignedPermissions
+oneOf:
+  - type: array
+    items:
+      $ref: ./Permission.yaml
+  - $ref: ./CondensedPermissions.yaml

@@ -5,6 +5,9 @@ properties:
   hasNext:
     type: boolean
     description: Whether there are more results after this page.
+  nextCursor:
+    type: string
+    description: The cursor for the next page.
   results:
     type: array
     items:

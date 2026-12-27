@@ -44,7 +44,7 @@ paths:
         - $ref: ../parameters.yaml#/calendarDiscoveryMinimumRemainingMinutes
         - $ref: ../parameters.yaml#/calendarDiscoveryUpcomingOffsetMinutes
         - $ref: ../parameters.yaml#/number
-        - $ref: ../parameters.yaml#/calendarDiscoveryNextCursor
+        - $ref: ../parameters.yaml#/calendarNextCursor
         - $ref: ../parameters.yaml#/calendarDiscoveryRequireLinkedInstance
         - $ref: ../parameters.yaml#/calendarDiscoveryUpcomingSort
       security:
@@ -134,6 +134,7 @@ paths:
           schema:
             type: string
             format: date-time
+        - $ref: ../parameters.yaml#/calendarNextCursor
         - name: sort
           required: false
           in: query

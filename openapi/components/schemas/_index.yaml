@@ -108,12 +108,8 @@ WebsocketInstanceQueueReadyEncoded:
   $ref: ./WebsocketInstanceQueueReadyEncoded.yaml
 WebsocketMessage:
   $ref: ./WebsocketMessage.yaml
-WebsocketMessageError:
-  $ref: ./WebsocketMessageError.yaml
 WebsocketMessageUnknown:
   $ref: ./WebsocketMessageUnknown.yaml
-WebsocketMessageUntyped:
-  $ref: ./WebsocketMessageUntyped.yaml
 
 WebsocketModifiedImageUpdate:
   $ref: ./WebsocketModifiedImageUpdate.yaml

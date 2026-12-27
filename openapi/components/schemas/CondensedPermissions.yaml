@@ -1,0 +1,5 @@
+title: CondensedPermissions
+type: object
+description: The granted permissions, keyed by name.
+additionalProperties:
+  $ref: ./CondensedPermissionsValue.yaml

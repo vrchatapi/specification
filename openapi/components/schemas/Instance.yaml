@@ -76,6 +76,15 @@ properties:
     anyOf:
       - $ref: ./LanguageTag.yaml
       - type: "null"
+  friendIcons:
+    type: array
+    description: The `iconUrl` of each entry in `friendOccupants`, in the same order.
+    items:
+      type: string
+  friendOccupants:
+    type: array
+    items:
+      $ref: ./InstanceFriendOccupant.yaml
   friends:
     $ref: ./UserID.yaml
   full:

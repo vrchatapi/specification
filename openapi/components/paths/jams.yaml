@@ -25,11 +25,22 @@ paths:
             type: string
             examples:
               - avatar
+        - name: states
+          description: Only show jams in one of these states.
+          in: query
+          style: form
+          explode: true
+          schema:
+            type: array
+            items:
+              $ref: ../schemas/JamState.yaml
       security:
         - authCookie: []
       responses:
         "200":
           $ref: ../responses/jams/JamListResponse.yaml
+        "400":
+          $ref: ../responses/RequestValidationError.yaml
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
   "/jams/{jamId}":

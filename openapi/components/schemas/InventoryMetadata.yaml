@@ -25,7 +25,9 @@ properties:
     items:
       $ref: ./InventoryTemplateID.yaml
   maskTag:
-    type: string
+    anyOf:
+      - $ref: ./ImageMask.yaml
+      - type: "null"
   propId:
     $ref: ./PropID.yaml
   propKind:

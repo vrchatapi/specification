@@ -4,7 +4,7 @@ properties:
   customName:
     type: string
   userId:
-    type: string
+    $ref: ./UserID.yaml
 required:
   - customName
   - userId

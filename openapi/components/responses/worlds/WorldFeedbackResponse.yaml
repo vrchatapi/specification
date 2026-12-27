@@ -1,0 +1,5 @@
+description: Returns the report totals for the world version.
+content:
+  application/json:
+    schema:
+      $ref: ../../schemas/WorldFeedback.yaml

@@ -1,6 +1,7 @@
 title: InventoryEquipSlot
 enum:
   - ""
+  - companion
   - drone
   - iconFrame
   - loadingscreen

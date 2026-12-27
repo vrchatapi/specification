@@ -348,6 +348,11 @@ paths:
       tags:
         - files
       parameters:
+        - name: galleryId
+          description: The avatar whose gallery to list. Required when `tag` is `avatargallery`.
+          in: query
+          schema:
+            $ref: ../schemas/AvatarID.yaml
         - name: tag
           description: 'Tag, for example "icon" or "gallery", not included by default.'
           in: query
@@ -367,6 +372,8 @@ paths:
       responses:
         "200":
           $ref: ../responses/files/FileListResponse.yaml
+        "400":
+          $ref: ../responses/RequestValidationError.yaml
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
   /gallery:

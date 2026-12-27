@@ -191,11 +191,18 @@ paths:
       description: Get information about a specific Avatar.
       tags:
         - avatars
+      parameters:
+        - name: getListingData
+          in: query
+          schema:
+            type: boolean
       security:
         - authCookie: []
       responses:
         "200":
           $ref: ../responses/avatars/AvatarResponse.yaml
+        "400":
+          $ref: ../responses/RequestValidationError.yaml
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
         "404":

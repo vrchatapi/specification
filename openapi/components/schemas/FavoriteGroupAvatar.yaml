@@ -1,0 +1,4 @@
+title: FavoriteGroupAvatar
+anyOf:
+  - $ref: ./Avatar.yaml
+  - $ref: ./UnavailableAvatar.yaml

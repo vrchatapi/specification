@@ -1,0 +1,45 @@
+title: EconomySubscription
+type: object
+properties:
+  groupIcon:
+    $ref: ./FileID.yaml
+  groupId:
+    $ref: ./GroupID.yaml
+  groupName:
+    type: string
+  listingCurrentlyAvailable:
+    type: boolean
+  listingDescription:
+    type: string
+  listingDisplayName:
+    type: string
+  listingId:
+    $ref: ./ProductID.yaml
+  listingImageId:
+    $ref: ./FileID.yaml
+  listingType:
+    $ref: ./ProductListingType.yaml
+  sellerDisplayName:
+    type: string
+  sellerId:
+    $ref: ./UserID.yaml
+  subscriptionExpiry:
+    type: string
+    format: date-time
+  subscriptionFirstStarted:
+    type: string
+    format: date-time
+required:
+  - groupIcon
+  - groupId
+  - groupName
+  - listingCurrentlyAvailable
+  - listingDescription
+  - listingDisplayName
+  - listingId
+  - listingImageId
+  - listingType
+  - sellerDisplayName
+  - sellerId
+  - subscriptionExpiry
+  - subscriptionFirstStarted

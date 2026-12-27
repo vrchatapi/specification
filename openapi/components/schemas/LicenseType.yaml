@@ -1,9 +1,10 @@
 title: LicenseType
 enum:
   - avatar
+  - item
   - licenseGroup
   - permission
   - product
-default: permission
+  - role
 examples:
   - permission

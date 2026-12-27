@@ -1,53 +1,45 @@
-![VRChat Spec Banner](https://vrchatapi.github.io/assets/img/spec_banner_1500x400.png)
+![VRChat API Specification](.github/assets/banner.png)
 
-# 💜 VRChat API Specification 💜
+# VRChat API Specification
 
-What is this? This is a community-driven "OpenAPI" (formerly  Swagger) specification. OpenAPI allows to define an API in YAML - a both machine and human-readable format - and then do tons of cool stuff with it! While our primary use is automatically generating the website docs from the specification, we can also use it to automatically generate code! Fully working code!
+A community-maintained [OpenAPI](https://www.openapis.org) description of the VRChat API. VRChat publishes no documentation of its own, so this repository records every endpoint, parameter and response the community has found.
 
-This effort has resulted in several language SDK libraries being available, ideally making the development experience with VRChat's API less painful and avoid duplication in effort. These language SDKs can then be automatically re-generated whenever an update is made to the specification, allowing us to have a single source of truth, and then automatically distribute those changes to all libraries.
+## Read the docs at [vrchat.community](https://vrchat.community)
 
-## 🔰 Getting Started
+If you want to use the VRChat API, start at **[vrchat.community](https://vrchat.community)**, not here. It is built from this specification and covers:
 
-This repository is **only** for **defining** the API, and is only interesting if you want to help contribute, of which, we need help! 💖
+- **[API reference](https://vrchat.community/reference)**: every endpoint, with its parameters, responses and examples.
+- **[WebSocket](https://vrchat.community/websocket)**: the real-time events VRChat pushes to connected clients.
+- **Guides**: [instances](https://vrchat.community/instances), [tags](https://vrchat.community/tags), [short links](https://vrchat.community/shortlinks) and the [FAQ](https://vrchat.community/faq).
 
-If you are simply looking to **use** the VRChat API, please instead check out one of the language libraries:
+## Use a library
 
-[<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" width="100">](https://github.com/vrchatapi/vrchatapi-javascript)
-[<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="100">](https://github.com/vrchatapi/vrchatapi-python)
-[<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="100">](https://github.com/vrchatapi/vrchatapi-java)
-[<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" width="100">](https://github.com/vrchatapi/vrchatapi-dart)
-[<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-original.svg" width="100">](https://github.com/vrchatapi/vrchatapi-rust)
-[<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" width="100">](https://github.com/vrchatapi/vrchatapi-csharp)
-(click, they are links!)
+Each library is generated from this specification and updated with every release:
 
-Or alternatively check out the Web documentation at https://vrchatapi.github.io/.
+| Language | Guide | Repository |
+| --- | --- | --- |
+| JavaScript and TypeScript | [vrchat.community/javascript](https://vrchat.community/javascript) | [vrchatapi-javascript](https://github.com/vrchatapi/vrchatapi-javascript) |
+| Python | [vrchat.community/python](https://vrchat.community/python) | [vrchatapi-python](https://github.com/vrchatapi/vrchatapi-python) |
+| C# and .NET | [vrchat.community/dotnet](https://vrchat.community/dotnet) | [vrchatapi-csharp](https://github.com/vrchatapi/vrchatapi-csharp) |
+| Rust | [vrchat.community/rust](https://vrchat.community/rust) | [vrchatapi-rust](https://github.com/vrchatapi/vrchatapi-rust) |
+| Java | [vrchat.community/java](https://vrchat.community/java) | [vrchatapi-java](https://github.com/vrchatapi/vrchatapi-java) |
+| Dart | [vrchat.community/dart](https://vrchat.community/dart) | [vrchatapi-dart](https://github.com/vrchatapi/vrchatapi-dart) |
 
-## ⚠️ Disclaimer
+## Generate your own client
 
-Before we begin, we would like to state this is a **COMMUNITY DRIVEN PROJECT**.
-This means that everything you read on here was written by the community itself and is **not** officially supported by VRChat.
-The documentation is provided "AS IS", and any action you take towards VRChat is completely your own responsibility.
+Each [release](https://github.com/vrchatapi/specification/releases/latest) publishes the specification as JSON and YAML:
 
-The documentation and additional libraries SHALL ONLY be used for applications interacting with VRChat's API in accordance
-with their [Terms of Service](https://hello.vrchat.com/legal) and [Community Guidelines](https://hello.vrchat.com/community-guidelines), and MUST NOT be used for modifying the client, "avatar ripping", or other illegal activities.
-Malicious usage or spamming the API may result in account termination.
-Certain parts of the API are also more sensitive than others, for example moderation, so please tread extra carefully and read the warnings when present.
+- `openapi.json` and `openapi.yaml` are OpenAPI 3.2.
+- `openapi-3.1.*` and `openapi-3.0.*` are the same description lowered for generators that only read older versions.
 
-![Tupper Policy on API](https://i.imgur.com/yLlW7Ok.png)
+The [`nightly`](https://github.com/vrchatapi/specification/releases/tag/nightly) release always carries the latest build from `main`.
 
-Finally, use of the API using applications other than the approved methods (website, VRChat application, Unity SDK) is not officially supported.
-VRChat provides no guarantee or support for external applications using the API. Access to API endpoints may break **at any time, without notice**.
-Therefore, please **do not ping** VRChat Staff in the VRChat Discord if you are having API problems, as they do not provide API support.
+## Use the API responsibly
 
-## 👋 Get in touch with us!
+**VRChat does not support or document its API.** This project is maintained by the community on a best-effort basis, and endpoints can change or break without notice. VRChat staff do not provide API support, so please don't ask them for help with it.
 
-We will make a best effort in keeping this documentation and associated language libraries up to date, but things might be outdated or missing.
-If you find that something is no longer valid, please contact us on Discord or [create an issue](https://github.com/vrchatapi/specification/issues) and tell us so we can fix it.
+Abuse of the API can get your account terminated. Use it only in line with VRChat's [Terms of Service](https://hello.vrchat.com/legal), [Community Guidelines](https://hello.vrchat.com/community-guidelines) and [Creator Guidelines](https://hello.vrchat.com/creator-guidelines#api-usage), and never to modify the client, rip avatars, or spam.
 
-[![Discord](https://img.shields.io/static/v1?label=vrchatapi&message=discord&color=blueviolet&style=for-the-badge)](https://discord.gg/qjZE9C9fkB)
+## Contribute
 
-## 💖 Contributing (Help wanted!)
-
-Do you want to help with documenting the API? The work we do today build upon the work done by predecessors years ago. We are standing on the shoulders of giants. If you help out, then one day people will greatly appreciate the work you've done in helping them to create even greater innovations.
-
-It is beautiful developing API documentation, not only because it will help yourself in your own projects, but because it allows others to create stuff you yourself wouldn't even think of, thereby greatly improving the experience for everyone! If that sounds amazing, please [contact on Discord](https://discord.gg/qjZE9C9fkB) and we can help you get started!
+Found something missing or wrong? [Open an issue](https://github.com/vrchatapi/specification/issues) or come talk to us on [Discord](https://vrchat.community/discord). The [contributing guide](https://vrchat.community/contributing) explains how the repositories fit together and where to start.
