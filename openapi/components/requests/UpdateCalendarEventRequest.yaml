@@ -1,6 +1,8 @@
 title: UpdateCalendarEventRequest
 type: object
 properties:
+  accessType:
+    $ref: ../schemas/CalendarEventAccess.yaml
   category:
     type: string
     examples:

@@ -2534,6 +2534,32 @@ workflows:
         successCriteria:
           - condition: $statusCode == 401
 
+  - workflowId: update-group-calendar-event-invalid-access-type
+    summary: updateGroupCalendarEvent refuses an accessType it does not know
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: update-group-calendar-event
+        operationId: $sourceDescriptions.default.updateGroupCalendarEvent
+        parameters:
+          - name: groupId
+            in: path
+            value: grp_00000000-0000-0000-0000-000000000000
+          - name: calendarId
+            in: path
+            value: cal_00000000-0000-0000-0000-000000000000
+        requestBody:
+          contentType: application/json
+          payload:
+            accessType: x
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == 'accessType must be one of ［＂group＂‚＂public＂］‚ not ＂x＂'
+
   - workflowId: create-group-calendar-event-invalid-access-type
     summary: createGroupCalendarEvent refuses a accessType it does not know
     inputs:
@@ -3183,6 +3209,28 @@ workflows:
         outputs:
           calendarId: $response.body#/id
 
+      - stepId: update-event-access-type
+        x-security:
+          - schemeName: authCookie
+            values:
+              apiKey: $workflows.session.outputs.sessionToken
+        operationId: $sourceDescriptions.default.updateGroupCalendarEvent
+        parameters:
+          - name: groupId
+            in: path
+            value: $steps.create-group.outputs.groupId
+          - name: calendarId
+            in: path
+            value: $steps.create-event.outputs.calendarId
+        requestBody:
+          contentType: application/json
+          payload:
+            accessType: public
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/accessType == 'public'
+          - condition: $response.body#/isDraft == true
+
       - stepId: get-event
         x-security:
           - schemeName: authCookie
@@ -3199,6 +3247,7 @@ workflows:
         successCriteria:
           - condition: $statusCode == 200
           - condition: $response.body#/title == 'Test'
+          - condition: $response.body#/accessType == 'public'
 
       - stepId: update-event
         x-security:
@@ -3216,12 +3265,14 @@ workflows:
         requestBody:
           contentType: application/json
           payload:
+            accessType: group
             title: Test renamed
             description: Updated by the test suite
             isDraft: false
         successCriteria:
           - condition: $statusCode == 200
           - condition: $response.body#/isDraft == false
+          - condition: $response.body#/accessType == 'group'
 
       - stepId: delete-event
         x-security:
