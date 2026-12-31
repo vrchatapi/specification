@@ -21605,6 +21605,163 @@ workflows:
             condition: mimeType must be one of ［＂image⁄jpeg＂‚＂image⁄jpg＂‚＂image⁄png＂‚＂image⁄webp＂‚＂image⁄gif＂‚＂image⁄bmp＂‚＂image⁄svg＋xml＂‚＂image⁄tiff＂‚＂application⁄x-avatar＂‚＂application⁄x-avatarpart＂‚＂application⁄x-avatarbuilderresource＂‚＂application⁄x-prop＂‚＂application⁄x-world＂‚＂application⁄gzip＂‚＂application⁄x-adminassetbundle＂‚＂video⁄mp4＂］‚ not ＂x＂
             type: regex
 
+  - workflowId: update-group-allow-group-join-prompt
+    summary: updateGroup sets allowGroupJoinPrompt on a throwaway group
+    parameters:
+      - reference: $components.parameters.userAgent
+    failureActions:
+      - name: cleanup
+        type: goto
+        stepId: delete-group
+    steps:
+      - stepId: short-code
+        operationId: $sourceDescriptions.local.execute
+        requestBody:
+          contentType: application/json
+          payload:
+            command: sh
+            args:
+              - -c
+              - openssl rand -hex 2 | tr -d '\n'
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/exitCode == 0
+        onFailure:
+          - name: stop
+            type: end
+
+        outputs:
+          value: $response.body#/stdout
+
+      - stepId: create-group
+        x-security:
+          - schemeName: authCookie
+            values:
+              apiKey: $workflows.session.outputs.sessionToken
+        operationId: $sourceDescriptions.default.createGroup
+        requestBody:
+          contentType: application/json
+          payload:
+            name: Test Join Prompt
+            roleTemplate: default
+            shortCode: $steps.short-code.outputs.value
+        successCriteria:
+          - condition: $statusCode == 200
+        onFailure:
+          - name: cleanup
+            type: goto
+            stepId: delete-group
+            criteria:
+              - condition: $statusCode == 200
+          - name: stop
+            type: end
+
+        outputs:
+          groupId: $response.body#/id
+
+      - stepId: disallow-group-join-prompt
+        x-security:
+          - schemeName: authCookie
+            values:
+              apiKey: $workflows.session.outputs.sessionToken
+        operationId: $sourceDescriptions.default.updateGroup
+        parameters:
+          - name: groupId
+            in: path
+            value: $steps.create-group.outputs.groupId
+        requestBody:
+          contentType: application/json
+          payload:
+            allowGroupJoinPrompt: false
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/allowGroupJoinPrompt == false
+
+      - stepId: verify-disallowed
+        x-security:
+          - schemeName: authCookie
+            values:
+              apiKey: $workflows.session.outputs.sessionToken
+        operationId: $sourceDescriptions.default.getGroup
+        parameters:
+          - name: groupId
+            in: path
+            value: $steps.create-group.outputs.groupId
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/allowGroupJoinPrompt == false
+
+      - stepId: allow-group-join-prompt
+        x-security:
+          - schemeName: authCookie
+            values:
+              apiKey: $workflows.session.outputs.sessionToken
+        operationId: $sourceDescriptions.default.updateGroup
+        parameters:
+          - name: groupId
+            in: path
+            value: $steps.create-group.outputs.groupId
+        requestBody:
+          contentType: application/json
+          payload:
+            allowGroupJoinPrompt: true
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/allowGroupJoinPrompt == true
+
+      - stepId: verify-allowed
+        x-security:
+          - schemeName: authCookie
+            values:
+              apiKey: $workflows.session.outputs.sessionToken
+        operationId: $sourceDescriptions.default.getGroup
+        parameters:
+          - name: groupId
+            in: path
+            value: $steps.create-group.outputs.groupId
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/allowGroupJoinPrompt == true
+
+      - stepId: delete-group
+        x-security:
+          - schemeName: authCookie
+            values:
+              apiKey: $workflows.session.outputs.sessionToken
+        operationId: $sourceDescriptions.default.deleteGroup
+        parameters:
+          - name: groupId
+            in: path
+            value: $steps.create-group.outputs.groupId
+        successCriteria:
+          - condition: $statusCode == 200
+        onFailure:
+          - name: stop
+            type: end
+
+  - workflowId: update-group-invalid-allow-group-join-prompt
+    summary: updateGroup refuses an allowGroupJoinPrompt that is not a boolean
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: update-group
+        operationId: $sourceDescriptions.default.updateGroup
+        parameters:
+          - name: groupId
+            in: path
+            value: grp_00000000-0000-0000-0000-000000000000
+        requestBody:
+          contentType: application/json
+          payload:
+            allowGroupJoinPrompt: x
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == "allowGroupJoinPrompt must be a boolean˸ 'x'"
+
   - workflowId: update-group-invalid-join-state
     summary: updateGroup refuses a joinState it does not know
     parameters:

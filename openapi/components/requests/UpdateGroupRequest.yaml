@@ -1,6 +1,8 @@
 title: UpdateGroupRequest
 type: object
 properties:
+  allowGroupJoinPrompt:
+    type: boolean
   bannerId:
     type:
       - string
