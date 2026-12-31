@@ -14118,6 +14118,50 @@ workflows:
           - condition: $statusCode == 200
           - condition: $response.body#/responseType == 'instance'
 
+  - workflowId: get-info-push-content-language-code
+    summary: getInfoPushContent accepts a languageCode
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: info-push-content
+        operationId: $sourceDescriptions.default.getInfoPushContent
+        parameters:
+          - name: entryId
+            in: path
+            value: ips_b934c59d-0aad-4f8a-a9e3-27c1c4050151
+          - name: languageCode
+            in: query
+            value: ja
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/responseType == 'instance'
+
+  - workflowId: get-info-push-content-language-code-not-string
+    summary: getInfoPushContent refuses a languageCode that is not a string
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    steps:
+      - stepId: info-push-content
+        operationId: $sourceDescriptions.default.getInfoPushContent
+        parameters:
+          - name: entryId
+            in: path
+            value: ips_1fddd7dc-7d3f-4fc3-9e0a-f03378d4c520
+          - name: languageCode[]
+            in: query
+            value: x
+        successCriteria:
+          - condition: $statusCode == 400
+          - condition: $response.body#/error/message == "languageCode must be a string˸ 'x' - 'object'"
+
   - workflowId: get-info-push-content-invalid-entry-id
     summary: getInfoPushContent refuses an entryId that is not an ips ID
     parameters:

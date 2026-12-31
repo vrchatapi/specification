@@ -449,6 +449,14 @@ include:
     items:
       $ref: ./schemas/InfoPushIncludeTag.yaml
   style: form
+infoPushContentLanguageCode:
+  name: languageCode
+  required: false
+  in: query
+  schema:
+    type: string
+    examples:
+      - ja
 infoPushContentNextCursor:
   name: nextCursor
   description: The `nextCursor` of the previous page. Only a content source with `pagination` pages.

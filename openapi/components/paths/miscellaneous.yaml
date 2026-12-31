@@ -156,6 +156,7 @@ paths:
       parameters:
         - $ref: ../parameters.yaml#/infoPushContentNumber
         - $ref: ../parameters.yaml#/infoPushContentNextCursor
+        - $ref: ../parameters.yaml#/infoPushContentLanguageCode
       security:
         - authCookie: []
       responses:
