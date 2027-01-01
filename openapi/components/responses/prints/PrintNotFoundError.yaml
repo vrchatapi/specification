@@ -1,0 +1,11 @@
+description: Error response when no print has the requested ID.
+content:
+  application/json:
+    examples:
+      Not Found:
+        value:
+          error:
+            message: No print with that ID exists․
+            status_code: 404
+    schema:
+      $ref: ../../schemas/Error.yaml

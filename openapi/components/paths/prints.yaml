@@ -83,16 +83,18 @@ paths:
     delete:
       operationId: deletePrint
       summary: Delete Print
-      description: Returns a print.
+      description: Deletes a print. The file holding its image is not deleted with it.
       tags:
         - prints
       security:
         - authCookie: []
       responses:
         "200":
-          description: Empty response if successful
+          description: The print is deleted. The response has no body.
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
+        "404":
+          $ref: ../responses/prints/PrintNotFoundError.yaml
 components:
   securitySchemes:
     $ref: ../securitySchemes.yaml

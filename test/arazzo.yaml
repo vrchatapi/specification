@@ -15188,6 +15188,86 @@ workflows:
         successCriteria:
           - condition: $statusCode == 401
 
+  - workflowId: print-lifecycle
+    summary: Upload a print, read it back, delete it and the file holding its image
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    failureActions:
+      - name: cleanup
+        type: goto
+        stepId: delete-print
+    steps:
+      - stepId: upload-print
+        operationId: $sourceDescriptions.default.uploadPrint
+        requestBody:
+          contentType: multipart/form-data
+          payload:
+            image: $file('fixtures/nameplate.png')
+            note: Created by the test suite
+            timestamp: "2026-01-01T00:00:00.000Z"
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/note == 'Created by the test suite'
+        onFailure:
+          - name: stop
+            type: end
+
+        outputs:
+          printId: $response.body#/id
+          fileId: $response.body#/files/fileId
+
+      - stepId: get-print
+        operationId: $sourceDescriptions.default.getPrint
+        parameters:
+          - name: printId
+            in: path
+            value: $steps.upload-print.outputs.printId
+        successCriteria:
+          - condition: $statusCode == 200
+
+      - stepId: delete-print
+        operationId: $sourceDescriptions.default.deletePrint
+        parameters:
+          - name: printId
+            in: path
+            value: $steps.upload-print.outputs.printId
+        successCriteria:
+          - condition: $statusCode == 200
+        onFailure:
+          - name: delete-file
+            type: goto
+            stepId: delete-file
+
+      - stepId: delete-print-again
+        operationId: $sourceDescriptions.default.deletePrint
+        parameters:
+          - name: printId
+            in: path
+            value: $steps.upload-print.outputs.printId
+        successCriteria:
+          - condition: $statusCode == 404
+          - condition: $response.body#/error/message == 'No print with that ID exists․'
+        onFailure:
+          - name: delete-file
+            type: goto
+            stepId: delete-file
+
+      - stepId: delete-file
+        operationId: $sourceDescriptions.default.deleteFile
+        parameters:
+          - name: fileId
+            in: path
+            value: $steps.upload-print.outputs.fileId
+        successCriteria:
+          - condition: $statusCode == 200
+        onFailure:
+          - name: stop
+            type: end
+
   - workflowId: delete-print-unauthenticated
     summary: deletePrint refuses an anonymous caller
     parameters:
