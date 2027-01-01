@@ -2,7 +2,9 @@ title: Avatar
 type: object
 properties:
   acknowledgements:
-    type: string
+    type:
+      - string
+      - "null"
   activeAssetReviewId:
     type: string
     description: Only present for the avatar author on avatars under active review.
@@ -89,7 +91,6 @@ properties:
     type: array
     items:
       $ref: ./UnityPackage.yaml
-    minItems: 1
     uniqueItems: true
   updated_at:
     type: string
