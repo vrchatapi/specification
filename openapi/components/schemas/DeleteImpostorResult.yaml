@@ -1,0 +1,9 @@
+title: DeleteImpostorResult
+type: object
+properties:
+  removed:
+    type: integer
+    examples:
+      - 0
+required:
+  - removed

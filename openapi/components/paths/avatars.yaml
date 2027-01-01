@@ -259,7 +259,7 @@ paths:
         - authCookie: []
       responses:
         "200":
-          description: The Impostors generated for that avatar are deleted.
+          $ref: ../responses/avatars/DeleteImpostorResponse.yaml
         "401":
           $ref: ../responses/MissingCredentialsError.yaml
         "404":

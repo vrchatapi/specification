@@ -1426,6 +1426,98 @@ workflows:
         successCriteria:
           - condition: $statusCode == 401
 
+  - workflowId: delete-impostor-lifecycle
+    summary: Delete the impostors of a throwaway avatar, which has none
+    parameters:
+      - reference: $components.parameters.userAgent
+    x-security:
+      - schemeName: authCookie
+        values:
+          apiKey: $workflows.session.outputs.sessionToken
+    failureActions:
+      - name: cleanup
+        type: goto
+        stepId: delete-avatar
+    steps:
+      - stepId: upload-image
+        operationId: $sourceDescriptions.default.uploadImage
+        requestBody:
+          contentType: multipart/form-data
+          payload:
+            file: $file('fixtures/nameplate.png')
+            tag: gallery
+        successCriteria:
+          - condition: $statusCode == 200
+        onFailure:
+          - name: stop
+            type: end
+
+        outputs:
+          fileId: $response.body#/id
+          imageUrl: $response.body#/versions/1/file/url
+
+      - stepId: create-avatar
+        operationId: $sourceDescriptions.default.createAvatar
+        requestBody:
+          contentType: application/json
+          payload:
+            name: Test
+            description: Created by the test suite
+            imageUrl: $steps.upload-image.outputs.imageUrl
+            releaseStatus: private
+            unityVersion: 2022.3.22f1
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/releaseStatus == 'private'
+        onFailure:
+          - name: cleanup
+            type: goto
+            stepId: delete-avatar
+            criteria:
+              - condition: $statusCode == 200
+          - name: delete-image
+            type: goto
+            stepId: delete-image
+
+        outputs:
+          avatarId: $response.body#/id
+
+      - stepId: delete-impostor
+        operationId: $sourceDescriptions.default.deleteImpostor
+        parameters:
+          - name: avatarId
+            in: path
+            value: $steps.create-avatar.outputs.avatarId
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/removed == 0
+
+      - stepId: delete-avatar
+        operationId: $sourceDescriptions.default.deleteAvatar
+        parameters:
+          - name: avatarId
+            in: path
+            value: $steps.create-avatar.outputs.avatarId
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/releaseStatus == 'hidden'
+        onFailure:
+          - name: delete-image
+            type: goto
+            stepId: delete-image
+
+      - stepId: delete-image
+        operationId: $sourceDescriptions.default.deleteFile
+        parameters:
+          - name: fileId
+            in: path
+            value: $steps.upload-image.outputs.fileId
+        successCriteria:
+          - condition: $statusCode == 404
+        onFailure:
+          - name: stop
+            type: end
+
   - workflowId: delete-impostor-not-found
     summary: deleteImpostor refuses a resource that does not exist
     parameters:

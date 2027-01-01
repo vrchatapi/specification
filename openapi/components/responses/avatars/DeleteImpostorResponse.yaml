@@ -1,0 +1,5 @@
+description: The Impostors generated for that avatar are deleted.
+content:
+  application/json:
+    schema:
+      $ref: ../../schemas/DeleteImpostorResult.yaml
